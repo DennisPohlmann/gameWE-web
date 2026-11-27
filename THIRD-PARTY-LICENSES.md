@@ -61,7 +61,7 @@ carry the same licenses as their linux-x64 counterparts.
 | uqr | 0.1.3 | https://github.com/unjs/uqr |
 | @emnapi/runtime | 1.11.3 | https://github.com/toyobayashi/emnapi |
 | @img/colour | 1.1.0 | https://github.com/lovell/colour |
-| @types/node | 26.6.6 | https://github.com/DefinitelyTyped/DefinitelyTyped (type definitions only, peer dependency) |
+| @types/node | 26.6.11 | https://github.com/DefinitelyTyped/DefinitelyTyped (type definitions only, peer dependency) |
 | undici-types | 8.9.0 | https://github.com/nodejs/undici (type definitions only) |
 | @azure-rest/core-client | 2.9.0 | https://github.com/Azure/azure-sdk-for-js |
 | @azure/abort-controller | 2.2.0 | https://github.com/Azure/azure-sdk-for-js |
@@ -114,7 +114,7 @@ carry the same licenses as their linux-x64 counterparts.
 | lodash.isstring | 4.0.1 | https://github.com/lodash/lodash |
 | lodash.once | 4.1.1 | https://github.com/lodash/lodash |
 | ms | 2.1.3 | https://github.com/vercel/ms |
-| mssql | 12.8.0 | https://github.com/tediousjs/node-mssql |
+| mssql | 12.8.3 | https://github.com/tediousjs/node-mssql |
 | native-duplexpair | 1.0.0 | https://github.com/tediousjs/native-duplexpair |
 | open | 11.0.4 | https://github.com/sindresorhus/open |
 | powershell-utils | 0.2.1 | https://github.com/sindresorhus/powershell-utils |
@@ -132,9 +132,9 @@ carry the same licenses as their linux-x64 counterparts.
 
 | Package | Version | Project |
 |---------|---------|---------|
-| sharp | 0.35.5 | https://github.com/lovell/sharp (optional, image optimisation of Next.js; also draws `public/flags/sprite.png` at development time) |
-| @img/sharp-linux-x64 | 0.35.5 | https://github.com/lovell/sharp |
-| @img/sharp-linuxmusl-x64 | 0.35.5 | https://github.com/lovell/sharp |
+| sharp | 0.35.6 | https://github.com/lovell/sharp (optional, image optimisation of Next.js; also draws `public/flags/sprite.png` at development time) |
+| @img/sharp-linux-x64 | 0.35.6 | https://github.com/lovell/sharp |
+| @img/sharp-linuxmusl-x64 | 0.35.6 | https://github.com/lovell/sharp |
 | @swc/helpers | 0.5.23 | https://github.com/swc-project/swc |
 | detect-libc | 2.1.2 | https://github.com/lovell/detect-libc |
 | baseline-browser-mapping | 2.11.35 | https://github.com/web-platform-dx/baseline-browser-mapping |
@@ -145,14 +145,14 @@ carry the same licenses as their linux-x64 counterparts.
 
 | Package | Version | Project |
 |---------|---------|---------|
-| @img/sharp-libvips-linux-x64 | 1.3.4 | https://github.com/lovell/sharp-libvips (prebuilt libvips and its libraries; the package lists them in its README and `versions.json`) |
-| @img/sharp-libvips-linuxmusl-x64 | 1.3.4 | https://github.com/lovell/sharp-libvips |
+| @img/sharp-libvips-linux-x64 | 1.3.5 | https://github.com/lovell/sharp-libvips (prebuilt libvips and its libraries; the package lists them in its README and `versions.json`) |
+| @img/sharp-libvips-linuxmusl-x64 | 1.3.5 | https://github.com/lovell/sharp-libvips |
 
 ### Apache-2.0 AND LGPL-3.0-or-later AND MIT
 
 | Package | Version | Project |
 |---------|---------|---------|
-| @img/sharp-wasm32 | 0.35.5 | https://github.com/lovell/sharp (WebAssembly build of sharp and libvips, the fallback without a native build) |
+| @img/sharp-wasm32 | 0.35.6 | https://github.com/lovell/sharp (WebAssembly build of sharp and libvips, the fallback without a native build) |
 
 ### BSD-2-Clause
 
@@ -164,7 +164,7 @@ carry the same licenses as their linux-x64 counterparts.
 
 | Package | Version | Project |
 |---------|---------|---------|
-| source-map-js | 1.2.2 | https://github.com/7rulnik/source-map-js |
+| source-map-js | 1.2.4 | https://github.com/7rulnik/source-map-js |
 | @js-joda/core | 6.3.2 | https://github.com/js-joda/js-joda |
 | buffer-equal-constant-time | 1.0.1 | git@github.com:goinstant/buffer-equal-constant-time |
 | ieee754 | 1.2.1 | https://github.com/feross/ieee754 |
@@ -223,7 +223,7 @@ the links above.
 
 The page `/api` renders the OpenAPI description of the public API with the
 self-hosted browser bundle of **Scalar API Reference**
-(`@scalar/api-reference` 1.82.1, devDependency, https://github.com/scalar/scalar,
+(`@scalar/api-reference` 1.85.0, devDependency, https://github.com/scalar/scalar,
 MIT). `npm run build` copies `dist/browser/standalone.js` to
 `public/vendor/scalar/standalone.js` together with Scalar's MIT license text
 (`public/vendor/scalar/LICENSE.txt`); nothing is loaded from Scalar's
