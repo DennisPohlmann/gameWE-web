@@ -5,7 +5,7 @@
 // the address without it plus ?lang=), or ?lang= (the API). Unknown values give the defaults, so a mistyped address still
 // shows a picture. Pure functions without file access, so tests can run them.
 
-import { isLang, type Lang } from "../../translations/languages.ts";
+import { isLang, LANGUAGES, type Lang } from "../../translations/languages.ts";
 import { textWidth } from "./text-width.ts";
 
 export type BannerKind = "player" | "server" | "voice";
@@ -62,7 +62,7 @@ export function bannerOptions(kind: BannerKind, url: URL): BannerOptions {
   const html = url.pathname.endsWith(".html");
   const size = (SIZES as readonly string[]).includes(q.get("size") ?? "") ? (q.get("size") as Size) : html ? "tall" : "normal";
   return {
-    lang: isLang(lang) ? lang : "en",
+    lang: LANGUAGES.find((l) => l.code === lang)?.code ?? "en",
     // The normal size has layouts, the tall one also e (side strip); one cache entry per small picture.
     layout: size === "tall" ? (TALL_LAYOUTS[kind].includes(layout) ? layout : TALL_LAYOUTS[kind][0]) : size === "small" ? (SMALL_LAYOUTS[kind].includes(layout) ? layout : "a") : LAYOUTS[kind].includes(layout) ? layout : kind === "server" && layout === "e" ? "b" : "a",
     bg: (BACKGROUNDS as readonly string[]).includes(bg) ? (bg as Background) : "plain",

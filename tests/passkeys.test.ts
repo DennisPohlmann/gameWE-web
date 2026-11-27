@@ -81,7 +81,8 @@ test("registration checks challenge, origin, host, user verification and key", (
   assert.equal(checkRegistration({ ...r, alg: -8 }, create), null, "key does not fit the algorithm");
   assert.equal(checkRegistration({ ...r, alg: -999 }, create), null, "algorithm not offered");
   assert.equal(checkRegistration({ ...r, publicKey: b("nonsense") }, create), null, "no key");
-  const weak = generateKeyPairSync("rsa", { modulusLength: 1024 }).publicKey.export({ format: "der", type: "spki" });
+  // A fixed 1024-bit RSA public key (SPKI, DER), only to be refused.
+  const weak = Buffer.from("MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC1BsFOoDfpay1VWeCiyz9I4GpDFkXQwsbmlZRgpeTtGw/R3sYctKxd4PiqAL2g7fG5YR8aZ35+RQMdcC7V3x9o4fXS2Oq/aeW/wzna3vht07CQM88bosi3M+lCAhLg6iJAnpeLAx5SjXOXiqrPWjtvVCZYGWx3QgW3t2b6qLD+OQIDAQAB", "base64");
   assert.equal(checkRegistration({ ...r, alg: -257, publicKey: b(weak) }, create), null, "RSA below 2048 bits");
   // http only on this computer, where browsers allow passkeys without https.
   const local = { ...create, host: "localhost:3000" };

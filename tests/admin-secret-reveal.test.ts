@@ -66,7 +66,9 @@ test("a stored secret is loaded only on click and only for an admin allowed to c
   const fn = actions.slice(actions.indexOf("export async function revealSecretAction"));
   assert.match(fn, /^export async function revealSecretAction\(ref: string\): Promise<string> \{\n  await requireAdmin\(\);/);
   // Entity: only a field defined as secret (no other column), with the right to change the entity.
-  assert.match(fn, /f\.name === c && f\.type === "secret"\)\) return "";\n    await requirePerm\(e\.perm\.edit\);/);
+  // The column name in the query is the definition's, never the one from ref.
+  assert.match(fn, /const field = e\?\.fields\.find\(\(f\) => f\.name === c && f\.type === "secret"\);\n    if \(!e \|\| !field\) return "";\n    await requirePerm\(e\.perm\.edit\);/);
+  assert.match(fn, /SELECT \$\{field\.name\} AS v/);
   // Setting: only a secret setting, with the right to change it; FastDL access: rankings.edit.
   assert.match(fn, /x\.key === a && x\.type === "secret"\);\n    if \(!s\) return "";\n    await requirePerm\(s\.minLevel \? "settings\.protected" : "settings\.edit"\);/);
   assert.match(fn, /kind === "fastdl" && ACCESS_SECRETS\.includes[^\n]*\n    await requirePerm\("rankings\.edit"\);/);

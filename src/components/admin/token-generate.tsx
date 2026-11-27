@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { newLogSecret } from "@/lib/log-secret";
 
 // Fills a log token field with a new random token (24 random bytes as hex,
 // like openssl rand -hex 24), or with numeric a random sv_logsecret
@@ -18,7 +19,7 @@ export function TokenGenerate({ target, label, copy, copied, numeric }: { target
     const el = input();
     if (!el) return;
     el.value = numeric
-      ? String((crypto.getRandomValues(new Uint32Array(1))[0] % 2147483647) + 1)
+      ? String(newLogSecret())
       : Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
     // Shown through the field's eye button (RevealInput), so its state matches.
     const eye = document.querySelector(`button[aria-controls="${target}"][aria-pressed="false"]`);

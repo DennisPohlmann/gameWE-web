@@ -15,6 +15,7 @@ test("the language is the folder right before the file, else ?lang=, else Englis
   assert.equal(opts("player", "/api/v1/players/12/banner?lang=nl").lang, "nl");
   assert.equal(opts("player", "/banner/css/player/12.png").lang, "en");
   assert.equal(opts("server", "/banner/css/server/xx/1.png?lang=yy").lang, "en");
+  assert.equal(opts("player", "/banner/css/player/12.html?lang=%22%3E%3Cscript%3E").lang, "en");
 });
 
 test("unknown layouts and backgrounds give the defaults; D only for players", () => {

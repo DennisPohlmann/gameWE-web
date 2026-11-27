@@ -83,9 +83,9 @@ const backupKeys = Array.from({ length: 10 }, (_, i) => `gamewe_totpb_${hashName
 const totpSecret = totp === "new" ? newSecret() : null;
 const backupCodes = totpSecret ? newBackupCodes() : [];
 
-const password = randomBytes(12).toString("base64url");
+const randomPassword = randomBytes(12).toString("base64url");
 const salt = randomBytes(16);
-const hash = `scrypt$${salt.toString("base64")}$${scryptSync(password, salt, 32, { N: 16384, r: 8, p: 1 }).toString("base64")}`;
+const hash = `scrypt$${salt.toString("base64")}$${scryptSync(randomPassword, salt, 32, { N: 16384, r: 8, p: 1 }).toString("base64")}`;
 
 const e = process.env;
 const type = (e.DB_TYPE ?? "mariadb").toLowerCase();
@@ -182,7 +182,7 @@ if (ms) {
   issuer = (await db.query(`SELECT value FROM ${options} WHERE keyname = 'sitename'`))[0][0]?.value;
   await db.end();
 }
-console.log(`Admin user "${name}" is ready. Password: ${password}`);
+console.log(`Admin user "${name}" is ready. Password: ${randomPassword}`);
 console.log("Change it after the first sign-in under Admin > Users.");
 if (totpSecret) {
   issuer = (issuer ?? "").trim() || "gameWE";

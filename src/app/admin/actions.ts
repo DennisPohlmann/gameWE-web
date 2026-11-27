@@ -581,9 +581,11 @@ export async function revealSecretAction(ref: string): Promise<string> {
   const [kind, a = "", b = "", c = ""] = ref.split(":");
   if (kind === "entity") {
     const e = getEntity(a);
-    if (!e?.fields.some((f) => f.name === c && f.type === "secret")) return "";
+    // The column name from the entity definition, never from ref.
+    const field = e?.fields.find((f) => f.name === c && f.type === "secret");
+    if (!e || !field) return "";
     await requirePerm(e.perm.edit);
-    const [row] = await adminQuery<{ v: string | null }>(`SELECT ${c} AS v FROM ${e.table} WHERE ${e.pk} = ?`, [b]);
+    const [row] = await adminQuery<{ v: string | null }>(`SELECT ${field.name} AS v FROM ${e.table} WHERE ${e.pk} = ?`, [b]);
     return row?.v ?? "";
   }
   if (kind === "setting") {

@@ -90,12 +90,13 @@ async function placeholders(browser, base, game) {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   const basePath = new URL(base).pathname.replace(/\/$/, "");
-  const esc = basePath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const esc = escRe(basePath);
   const v = { game };
   if (!v.game) v.game = await firstId(page, `${base}/`, new RegExp(`^${esc}/([a-z0-9_-]+)$`), NOT_GAMES);
   if (!v.game) throw new Error(`no ranking found on ${base}/; start the site with data or pass -game`);
   const g = `${base}/${v.game}`;
-  const re = (part) => new RegExp(`^${esc}/${v.game}/${part}/([^/]+)$`);
+  const re = (part) => new RegExp(`^${esc}/${escRe(v.game)}/${part}/([^/]+)$`);
   v.player = await firstId(page, `${g}/players`, re("players"));
   v.server = await firstId(page, g, re("servers"));
   v.clan = await firstId(page, `${g}/clans`, re("clans"));

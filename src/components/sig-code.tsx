@@ -122,7 +122,7 @@ export function SigCode({
             </option>
           ))}
         </select>
-        <select {...noAutofill} value={style} onChange={(e) => setStyle(e.target.value)} aria-label={labels.style} title={labels.style}>
+        <select {...noAutofill} value={style} onChange={(e) => setStyle(styles.find((s) => s.id === e.target.value)?.id ?? "")} aria-label={labels.style} title={labels.style}>
           <option value="">{labels.standard}</option>
           {styles.map((s) => (
             <option key={s.id} value={s.id}>

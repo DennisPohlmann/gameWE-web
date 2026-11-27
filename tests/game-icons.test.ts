@@ -34,7 +34,7 @@ test("the image credits (/licenses, THIRD-PARTY-LICENSES.md) match every LICENSE
   for (const [code, c] of Object.entries(GAME_ICON_CREDITS)) {
     const license = readFileSync(`${dir}/${code}/LICENSE.txt`, "utf8");
     assert.equal(license.match(/^Author: +(.+?)$/m)?.[1], c.holder, `${code}: rights holder`);
-    const expected = isOwnDrawing(c) ? /^License: GPL-3\.0-or-later/m : underSteamAgreement(c) ? /^License: Steam Subscriber Agreement, section 2\.D .*\n.*https:\/\/store\.steampowered\.com\/agreement$/m : c.rightsUrl ? new RegExp(`^License: All rights reserved\\.[\\s\\S]*\\(${c.rightsUrl.replace(/[.]/g, '\\.')}\\)`, 'm') : /^License: All rights belong to the rights holder of the game\./m;
+    const expected = isOwnDrawing(c) ? /^License: GPL-3\.0-or-later/m : underSteamAgreement(c) ? /^License: Steam Subscriber Agreement, section 2\.D .*\n.*https:\/\/store\.steampowered\.com\/agreement$/m : c.rightsUrl ? new RegExp(`^License: All rights reserved\\.[\\s\\S]*\\(${c.rightsUrl.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\)`, 'm') : /^License: All rights belong to the rights holder of the game\./m;
     assert.match(license, expected, `${code}: license`);
     assert.ok(md.includes(`| ${GAME_KINDS[code].name} | \`public/games/${code}/\` | `), `${code} missing in THIRD-PARTY-LICENSES.md`);
   }

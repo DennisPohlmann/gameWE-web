@@ -14,3 +14,11 @@ export function isLogToken(s: string): boolean {
 export function isLogSecret(s: string): boolean {
   return /^[1-9][0-9]{0,9}$/.test(s) && Number(s) <= LOG_SECRET_MAX;
 }
+
+// A random sv_logsecret, 1 to LOG_SECRET_MAX (2^31 - 1) without modulo bias:
+// the top 31 bits of a random number, 0 drawn again.
+export function newLogSecret(): number {
+  let n = 0;
+  while (n === 0) n = crypto.getRandomValues(new Uint32Array(1))[0] >>> 1;
+  return n;
+}
