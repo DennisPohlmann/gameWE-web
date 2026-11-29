@@ -1,9 +1,12 @@
 import { rankingGate } from "@/lib/ranking-access";
 import type { Metadata } from "next";
+import Form from "next/form";
 import { MapLink } from "@/components/map-link";
 import { Rich } from "@/components/rich";
 import { Empty, Pager, PctBar, ROW_OPTIONS, Section, SortTh, TableWrap, WinRatioBar, pageParam, rowsParam, strParam } from "@/components/ui";
 import { getGame, getMapWins, getMaps, type MapRow } from "@/lib/data";
+import { noAutofill } from "@/lib/autofill";
+import { mapMatches } from "@/lib/map-table";
 import { fmtDuration, fmtNum, localeOf, ratio } from "@/lib/format";
 import { fill, getDict } from "@/lib/i18n";
 import { SIDE_GAMES, relativeFill } from "@/lib/shares";
@@ -45,7 +48,8 @@ export default async function MapsPage({ params, searchParams }: { params: Promi
   const flipped = strParam(sp.dir) === "asc";
   const asc = flipped !== (sort === "map");
   const key = SORTS[sort];
-  const sorted = [...rows].sort((a, b) => {
+  const q = strParam(sp.q);
+  const sorted = rows.filter((m) => mapMatches(m.map, q)).sort((a, b) => {
     const x = key(a);
     const y = key(b);
     const c = typeof x === "string" ? x.localeCompare(String(y)) : x - Number(y);
@@ -75,11 +79,22 @@ export default async function MapsPage({ params, searchParams }: { params: Promi
   const page = Math.min(pageParam(sp.page), pages);
   const offset = (page - 1) * limit;
   const rowsKeep = limit !== PER_PAGE ? limit : undefined;
-  const sortProps = { current: sort, asc: flipped, base, params: { sort, rows: rowsKeep } };
+  const sortProps = { current: sort, asc: flipped, base, params: { sort, rows: rowsKeep, q: q || undefined } };
   const th = (label: string, k: string, cls = "num") => <SortTh label={label} sortKey={k} className={cls} {...sortProps} />;
   return (
-    <Section title={t.maps} aside={`${fmtNum(total.kills, lang)} ${t.kills}`}>
-      {rows.length ? (
+    <Section
+      title={t.maps}
+      aside={
+        <Form className="search" action={base} role="search">
+          <input {...noAutofill} type="search" name="q" dir="auto" defaultValue={q} placeholder={t.searchMap} aria-label={t.searchMap} />
+          {rawSort === sort ? <input type="hidden" name="sort" value={sort} /> : null}
+          {flipped ? <input type="hidden" name="dir" value="asc" /> : null}
+          {rowsKeep ? <input type="hidden" name="rows" value={rowsKeep} /> : null}
+          <button type="submit">{t.search}</button>
+        </Form>
+      }
+    >
+      {sorted.length ? (
         <>
           <p className="lead">
             <Rich text={fill(t.weaponsTotal, { kills: fmtNum(total.kills, lang), hs: fmtNum(total.hs, lang) })} />
@@ -142,10 +157,10 @@ export default async function MapsPage({ params, searchParams }: { params: Promi
               </tbody>
             </table>
           </TableWrap>
-          <Pager base={base} params={{ sort: rawSort === sort ? sort : undefined, dir: flipped ? "asc" : undefined, rows: rowsKeep }} page={page} pages={pages} total={sorted.length} rows={{ value: limit, options: ROW_OPTIONS }} locale={localeOf(lang)} labels={t} />
+          <Pager base={base} params={{ sort: rawSort === sort ? sort : undefined, dir: flipped ? "asc" : undefined, rows: rowsKeep, q: q || undefined }} page={page} pages={pages} total={sorted.length} rows={{ value: limit, options: ROW_OPTIONS }} locale={localeOf(lang)} labels={t} />
         </>
       ) : (
-        <Empty>{t.noData}</Empty>
+        <Empty>{q ? t.noResults : t.noData}</Empty>
       )}
     </Section>
   );

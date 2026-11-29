@@ -2,7 +2,7 @@
 // `npm test`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { kpm, LOAD_INTERVAL_MAX, mapPlayTime, mapSort } from "../src/lib/map-table.ts";
+import { kpm, LOAD_INTERVAL_MAX, mapMatches, mapPlayTime, mapSort } from "../src/lib/map-table.ts";
 
 test("default is most kills first", () => {
   assert.deepEqual(mapSort("", ""), { sort: "kills", flipped: false, desc: true });
@@ -50,4 +50,11 @@ test("map play time: the larger of the stored time and the load rows", () => {
 
 test("one load row stands for at most the collector's 10 minutes", () => {
   assert.equal(LOAD_INTERVAL_MAX, 600);
+});
+
+test("maps search: part of the name, any case", () => {
+  assert.equal(mapMatches("de_dust2", "DUST"), true);
+  assert.equal(mapMatches("de_dust2", " dust "), true);
+  assert.equal(mapMatches("de_dust2", ""), true);
+  assert.equal(mapMatches("de_dust2", "inferno"), false);
 });

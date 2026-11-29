@@ -38,3 +38,8 @@ export function mapPlayTime(stored: number, fromLoad: number): number {
 export function kpm(kills: number, seconds: number): number | null {
   return seconds > 0 ? kills / (seconds / 60) : null;
 }
+
+// The maps list's search (?q): maps whose name holds the text, any case.
+export function mapMatches(name: string, q: string): boolean {
+  return name.toLocaleLowerCase().includes(q.trim().toLocaleLowerCase());
+}
