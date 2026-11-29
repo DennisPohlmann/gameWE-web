@@ -1492,28 +1492,36 @@ export type ClanSort = keyof typeof clanSorts;
 const clansCache = ttlCache<ClanRow[]>(60_000, 600_000, 500);
 const clanCountCache = ttlCache<number>(60_000, 600_000, 100);
 
-export function getClans(game: string, limit: number, offset: number, sort: ClanSort = "skill", asc = false): Promise<ClanRow[]> {
-  return clansCache(`${game}|${limit}|${offset}|${sort}|${asc}`, () =>
+// The clan lists' search (?q): clans whose tag or name holds the text.
+function clanSearch(search: string): { sql: string; params: Param[] } {
+  return search ? { sql: ` AND (c.tag ${likeOp()} ? OR c.name ${likeOp()} ?)`, params: [like(search), like(search)] } : { sql: "", params: [] };
+}
+
+// A search is not cached, like the player ranking's.
+export function getClans(game: string, limit: number, offset: number, sort: ClanSort = "skill", asc = false, search = ""): Promise<ClanRow[]> {
+  const f = clanSearch(search);
+  const load = () =>
     query<ClanRow>(
       `SELECT * FROM (SELECT c.clanId, c.tag, c.name, c.homepage, c.flag, ${clanAgg}
          FROM hlstats_Clans c JOIN hlstats_Players p ON p.clan = c.clanId AND p.hideranking = 0
-         WHERE c.game = ? GROUP BY c.clanId, c.tag, c.name, c.homepage, c.flag
+         WHERE c.game = ?${f.sql} GROUP BY c.clanId, c.tag, c.name, c.homepage, c.flag
          HAVING COUNT(p.playerId) >= 2) x
        ORDER BY ${clanSorts[sort]} ${asc ? "ASC" : "DESC"}, clanId LIMIT ? OFFSET ?`,
-      [game, limit, offset],
-    ),
-  );
+      [game, ...f.params, limit, offset],
+    );
+  return search ? load() : clansCache(`${game}|${limit}|${offset}|${sort}|${asc}`, load);
 }
 
-export function countClans(game: string): Promise<number> {
-  return clanCountCache(game, () => loadClanCount(game));
+export function countClans(game: string, search = ""): Promise<number> {
+  return search ? loadClanCount(game, search) : clanCountCache(game, () => loadClanCount(game, ""));
 }
 
-async function loadClanCount(game: string) {
+async function loadClanCount(game: string, search: string) {
+  const f = clanSearch(search);
   const r = await queryOne<{ n: number | string }>(
     `SELECT COUNT(*) AS n FROM (SELECT c.clanId FROM hlstats_Clans c JOIN hlstats_Players p ON p.clan = c.clanId AND p.hideranking = 0
-     WHERE c.game = ? GROUP BY c.clanId HAVING COUNT(p.playerId) >= 2) x`,
-    [game],
+     WHERE c.game = ?${f.sql} GROUP BY c.clanId HAVING COUNT(p.playerId) >= 2) x`,
+    [game, ...f.params],
   );
   return Number(r?.n ?? 0);
 }
@@ -1527,23 +1535,33 @@ function clanMembersOf(cols: string) {
      UNION ALL SELECT ${cols}, 0 AS active FROM hlstats_PlayersInactive WHERE game = ? AND hideranking = 0 AND clan > 0)`;
 }
 
-const inactiveClansFrom = `FROM hlstats_Clans c
+function inactiveClansFrom(search: string) {
+  const f = clanSearch(search);
+  return {
+    sql: `FROM hlstats_Clans c
   JOIN ${clanMembersOf("playerId, clan, skill, kills, deaths, headshots, connection_time, last_event")} p ON p.clan = c.clanId
-  WHERE c.game = ? GROUP BY c.clanId, c.tag, c.name, c.homepage, c.flag
-  HAVING COUNT(p.playerId) >= 2 AND SUM(p.active) < 2`;
+  WHERE c.game = ?${f.sql} GROUP BY c.clanId, c.tag, c.name, c.homepage, c.flag
+  HAVING COUNT(p.playerId) >= 2 AND SUM(p.active) < 2`,
+    params: f.params,
+  };
+}
 
-export function getInactiveClans(game: string, limit: number, offset: number, sort: ClanSort = "activity", asc = false) {
+export function getInactiveClans(game: string, limit: number, offset: number, sort: ClanSort = "activity", asc = false, search = "") {
+  const from = inactiveClansFrom(search);
   return query<ClanRow>(
-    `SELECT * FROM (SELECT c.clanId, c.tag, c.name, c.homepage, c.flag, ${clanAgg} ${inactiveClansFrom}) x
+    `SELECT * FROM (SELECT c.clanId, c.tag, c.name, c.homepage, c.flag, ${clanAgg} ${from.sql}) x
      ORDER BY ${clanSorts[sort]} ${asc ? "ASC" : "DESC"}, clanId LIMIT ? OFFSET ?`,
-    [game, game, game, limit, offset],
+    [game, game, game, ...from.params, limit, offset],
   );
 }
 
 // Reads all inactive players of the game, so kept for a minute like the
-// count of the inactive players.
-export async function countInactiveClans(game: string) {
-  const r = await inactiveCount(`SELECT COUNT(*) AS n FROM (SELECT c.clanId ${inactiveClansFrom}) x`, [game, game, game]);
+// count of the inactive players (a search is counted live).
+export async function countInactiveClans(game: string, search = "") {
+  const from = inactiveClansFrom(search);
+  const sql = `SELECT COUNT(*) AS n FROM (SELECT c.clanId ${from.sql}) x`;
+  const params = [game, game, game, ...from.params];
+  const r = await (search ? queryOne<{ n: number | string }>(sql, params) : inactiveCount(sql, params));
   return Number(r?.n ?? 0);
 }
 

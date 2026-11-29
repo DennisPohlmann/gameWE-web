@@ -1,10 +1,13 @@
 import { rankingGate } from "@/lib/ranking-access";
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { Empty, Flag, Pager, PctBar, ROW_OPTIONS, Section, SortTh, TableWrap, pageParam, rowsParam, strParam } from "@/components/ui";
 import { getSettings } from "@/lib/settings";
 import { clanSorts, countClans, countInactiveClans, getClanFlags, getClans, getInactiveClans } from "@/lib/data";
 import { sortState } from "@/lib/table-sort";
+import { SortInputs } from "@/components/sort-head";
+import { noAutofill } from "@/lib/autofill";
 import { fmtDate, fmtDuration, fmtNum, kpd, localeOf, ratio } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
 
@@ -30,13 +33,16 @@ export default async function ClansPage({
   // collector moved to the inactive players, last seen first.
   const inactive = strParam(sp.view) === "inactive";
   const { sort, asc, keep } = sortState(sp, clanSorts, inactive ? "activity" : "skill");
+  const q = strParam(sp.q);
+  // Rank numbers are positions only in the unfiltered ranking.
+  const showRank = !inactive && !q;
   const [rows, total] = await Promise.all(
     inactive
-      ? [getInactiveClans(game, limit, (page - 1) * limit, sort, asc), countInactiveClans(game)]
-      : [getClans(game, limit, (page - 1) * limit, sort, asc), countClans(game)],
+      ? [getInactiveClans(game, limit, (page - 1) * limit, sort, asc, q), countInactiveClans(game, q)]
+      : [getClans(game, limit, (page - 1) * limit, sort, asc, q), countClans(game, q)],
   );
   const base = `/${game}/clans`;
-  const keepParams = { view: inactive ? "inactive" : undefined, ...keep, rows: limit !== pageSize ? limit : undefined };
+  const keepParams = { view: inactive ? "inactive" : undefined, q: q || undefined, ...keep, rows: limit !== pageSize ? limit : undefined };
   const th = (label: string, key: keyof typeof clanSorts, cls = "num") => <SortTh label={label} sortKey={key} className={cls} current={sort} asc={asc} base={base} params={keepParams} />;
   // On phones the inactive clans show only name, members and last seen.
   const narrow = inactive ? "num hide-sm" : "num";
@@ -53,6 +59,15 @@ export default async function ClansPage({
           </Link>
         </span>
       }
+      aside={
+        <Form className="search" action={base} role="search">
+          {inactive ? <input type="hidden" name="view" value="inactive" /> : null}
+          <input {...noAutofill} type="search" name="q" dir="auto" defaultValue={q} placeholder={t.searchClan} aria-label={t.searchClan} />
+          <SortInputs keep={keep} />
+          {keepParams.rows ? <input type="hidden" name="rows" value={keepParams.rows} /> : null}
+          <button type="submit">{t.search}</button>
+        </Form>
+      }
     >
       {rows.length ? (
         <>
@@ -61,7 +76,7 @@ export default async function ClansPage({
             <table>
               <thead>
                 <tr>
-                  {inactive ? null : <th className="num">#</th>}
+                  {showRank ? <th className="num">#</th> : null}
                   {th(t.name, "tag", "")}
                   {th(t.members, "members")}
                   {th(t.avgPoints, "skill", narrow)}
@@ -76,7 +91,7 @@ export default async function ClansPage({
               <tbody>
                 {rows.slice(0, limit).map((c, i) => (
                   <tr key={c.clanId}>
-                    {inactive ? null : <td className="rank">{(page - 1) * limit + i + 1}</td>}
+                    {showRank ? <td className="rank">{(page - 1) * limit + i + 1}</td> : null}
                     <td>
                       <Flag code={flags.get(c.clanId)?.flag} title={flags.get(c.clanId)?.country} />{" "}
                       <Link prefetch={false} className="player" href={`/${game}/clans/${c.clanId}`}>
@@ -102,7 +117,7 @@ export default async function ClansPage({
           <Pager base={base} params={keepParams} page={page} pages={Math.max(1, Math.ceil(total / limit))} total={total} rows={{ value: limit, options: ROW_OPTIONS }} locale={localeOf(lang)} labels={t} />
         </>
       ) : (
-        <Empty>{t.noData}</Empty>
+        <Empty>{q ? t.noResults : t.noData}</Empty>
       )}
     </Section>
   );
