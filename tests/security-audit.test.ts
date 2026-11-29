@@ -125,7 +125,8 @@ test("a cut-off password hash signs nobody in, and unknown names cost the same",
 
 test("only scrypt hashes sign in: an old HLstatsX MD5 hash is refused, not checked", () => {
   const auth = src("src/lib/auth.ts");
-  assert.match(auth, /if \(pw\.length > PASSWORD_MAX \|\| !stored\.startsWith\("scrypt\$"\)\) return false;/);
+  assert.match(auth, /const \[, salt, hash\] = \(scryptHash \? stored : DUMMY_HASH\)\.split\("\$"\);/);
+  assert.match(auth, /return scryptHash && got\.length === want\.length && timingSafeEqual\(got, want\);/);
   assert.doesNotMatch(auth, /createHash\(/);
 });
 

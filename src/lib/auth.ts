@@ -109,14 +109,17 @@ const scryptAsync = promisify<string, Buffer, number, { N: number; r: number; p:
 const PASSWORD_MAX = 1024;
 
 async function verifyPassword(pw: string, stored: string): Promise<boolean> {
-  if (pw.length > PASSWORD_MAX || !stored.startsWith("scrypt$")) return false;
-  const [, salt, hash] = stored.split("$");
+  if (pw.length > PASSWORD_MAX) return false;
+  // Any other stored value (an old MD5 hash) costs the same scrypt run and
+  // fails, so the answer time does not tell which accounts have one.
+  const scryptHash = stored.startsWith("scrypt$");
+  const [, salt, hash] = (scryptHash ? stored : DUMMY_HASH).split("$");
   const want = Buffer.from(hash ?? "", "base64");
   // A cut-off value (a too narrow column) has an empty hash, and comparing
   // nothing with nothing must not sign anyone in.
   if (want.length < 32) return false;
   const got = await scryptAsync(pw, Buffer.from(salt, "base64"), want.length, { N: 16384, r: 8, p: 1 });
-  return got.length === want.length && timingSafeEqual(got, want);
+  return scryptHash && got.length === want.length && timingSafeEqual(got, want);
 }
 
 function sign(payload: string, secret: string) {
