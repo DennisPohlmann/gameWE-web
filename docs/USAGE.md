@@ -476,12 +476,15 @@ DELETE FROM hlstats_Options WHERE keyname = 'gamewe_passkeyonly_<h>';
 -- TOTP and its backup codes off
 DELETE FROM hlstats_Options WHERE keyname IN ('gamewe_totp_<h>', 'gamewe_totpp_<h>');
 DELETE FROM hlstats_Options WHERE keyname LIKE 'gamewe\_totpb\_<h>\_%';
--- a new password (MariaDB/MySQL and PostgreSQL); the old MD5 form is
--- accepted once and replaced by a scrypt hash at the sign-in
-UPDATE hlstats_Users SET password = MD5('<new password>') WHERE username = '<name>';
+-- a new password: the scrypt hash printed by the node line below
+UPDATE hlstats_Users SET password = '<hash>' WHERE username = '<name>';
 ```
 
-On SQL Server the password is set with `create-admin`. Change the password
+The hash, with Node.js on any computer (the same format as `create-admin`):
+
+```sh
+node -e 'const c=require("crypto"),s=c.randomBytes(16);console.log(`scrypt$${s.toString("base64")}$${c.scryptSync(process.argv[1],s,32,{N:16384,r:8,p:1}).toString("base64")}`)' '<new password>'
+``` Change the password
 under My account right after signing in.
 
 API tokens let scripts use the admin API (`/api/v1/admin`, documented on
@@ -652,7 +655,10 @@ when they are created; after that each user changes only their own password
 (My account, with the current one), in the admin area and in the API, and
 only the user sets up or removes their TOTP. On the server,
 `create-admin <name>` still sets a new password (e.g. a forgotten one). Passwords are stored as scrypt
-hashes; old HLstatsX MD5 hashes still work and are upgraded on the next sign-in.
+hashes. Old HLstatsX MD5 hashes no longer sign in (an MD5 check is a weak
+password hash): such an account is refused like a wrong password and needs a
+new one, with `create-admin <name>` or the SQL above. The accounts that still
+have one: `SELECT username FROM hlstats_Users WHERE password NOT LIKE 'scrypt$%';`
 After 10 failed sign-ins an IP address is blocked for 15 minutes. The session
 cookie is `HttpOnly`, `SameSite=Strict` and `Secure` behind HTTPS (set
 `ADMIN_COOKIE_SECURE=true` if the proxy does not send `X-Forwarded-Proto`).
