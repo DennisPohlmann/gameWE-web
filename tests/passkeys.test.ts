@@ -141,7 +141,7 @@ test("passkey-only stops the password, keeps the last passkey and the recovery t
   const login = auth.slice(auth.indexOf("export async function login("), auth.indexOf("export async function changePassword"));
   // After the password check (same work for every answer), before the result
   // of that check is used: a right password is never told apart from a wrong one.
-  assert.ok(login.indexOf("verifyPassword(") < login.indexOf("passkeyOnly(") && login.indexOf("passkeyOnly(") < login.indexOf("!check.ok || user.acclevel"));
+  assert.ok(login.indexOf("verifyPassword(") < login.indexOf("passkeyOnly(") && login.indexOf("passkeyOnly(") < login.indexOf("!ok || user.acclevel"));
   const a = src("src/app/admin/actions.ts");
   const del = a.slice(a.indexOf("function deletePasskeyAction"), a.indexOf("function passkeyOnlyAction"));
   assert.ok(del.indexOf("mine.length <= 1") < del.indexOf("deletePasskey("), "the last passkey stays while only passkey is on");

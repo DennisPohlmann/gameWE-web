@@ -1,7 +1,7 @@
 import "server-only";
 import { env } from "./env";
 import { adminSecretProblem } from "./admin-secret";
-import { createHmac, randomBytes, scrypt, scryptSync, timingSafeEqual, createHash } from "node:crypto";
+import { createHmac, randomBytes, scrypt, scryptSync, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -18,8 +18,9 @@ import { checkAssertion, type Assertion, type Expect } from "./passkey-core";
 import { findPasskey, listPasskeys, passkeyOnly, touchPasskey } from "./passkeys";
 
 // Admin accounts are the rows of hlstats_Users (username, password, acclevel).
-// New passwords are stored as scrypt hashes; old HLstatsX MD5 hashes still
-// work and are replaced by a scrypt hash on the next login. Users with a TOTP
+// Passwords are stored as scrypt hashes; any other stored value (an old
+// HLstatsX MD5 hash) never signs in, the account needs a new password
+// (scripts/create-admin.mjs). Users with a TOTP
 // secret (src/lib/totp.ts) give the current code in a second step: after the
 // password a short-lived "gamewe_2fa" cookie (signed under its own prefix, so
 // it never works as a session) carries the user to the code form.
@@ -107,23 +108,15 @@ const scryptAsync = promisify<string, Buffer, number, { N: number; r: number; p:
 // Far above any real password: scrypt's cost must not grow with the input.
 const PASSWORD_MAX = 1024;
 
-async function verifyPassword(pw: string, stored: string): Promise<{ ok: boolean; legacy: boolean }> {
-  if (pw.length > PASSWORD_MAX) return { ok: false, legacy: false };
-  if (stored.startsWith("scrypt$")) {
-    const [, salt, hash] = stored.split("$");
-    const want = Buffer.from(hash ?? "", "base64");
-    // A cut-off value (a too narrow column) has an empty hash, and comparing
-    // nothing with nothing must not sign anyone in.
-    if (want.length < 32) return { ok: false, legacy: false };
-    const got = await scryptAsync(pw, Buffer.from(salt, "base64"), want.length, { N: 16384, r: 8, p: 1 });
-    return { ok: got.length === want.length && timingSafeEqual(got, want), legacy: false };
-  }
-  if (/^[0-9a-f]{32}$/i.test(stored)) {
-    const got = Buffer.from(createHash("md5").update(pw).digest("hex"));
-    const want = Buffer.from(stored.toLowerCase());
-    return { ok: timingSafeEqual(got, want), legacy: true };
-  }
-  return { ok: false, legacy: false };
+async function verifyPassword(pw: string, stored: string): Promise<boolean> {
+  if (pw.length > PASSWORD_MAX || !stored.startsWith("scrypt$")) return false;
+  const [, salt, hash] = stored.split("$");
+  const want = Buffer.from(hash ?? "", "base64");
+  // A cut-off value (a too narrow column) has an empty hash, and comparing
+  // nothing with nothing must not sign anyone in.
+  if (want.length < 32) return false;
+  const got = await scryptAsync(pw, Buffer.from(salt, "base64"), want.length, { N: 16384, r: 8, p: 1 });
+  return got.length === want.length && timingSafeEqual(got, want);
 }
 
 function sign(payload: string, secret: string) {
@@ -186,19 +179,16 @@ export async function login(username: string, password: string): Promise<"ok" | 
     [username],
   );
   // The same work for an unknown name, so the answer time does not tell which names exist.
-  const check = await verifyPassword(password, user ? user.password : DUMMY_HASH);
+  const ok = await verifyPassword(password, user ? user.password : DUMMY_HASH);
   // Passkey-only (while passkeys exist): the same answer for a right and a
   // wrong password, so guessing never tells which one is right.
   if (user && user.acclevel >= LEVEL_MIN && (await passkeyOnly(user.username)) && (await listPasskeys(user.username)).length) {
-    if (!check.ok) fail(ip);
+    if (!ok) fail(ip);
     return "passkey";
   }
-  if (!user || !check.ok || user.acclevel < LEVEL_MIN) {
+  if (!user || !ok || user.acclevel < LEVEL_MIN) {
     fail(ip);
     return "invalid";
-  }
-  if (check.legacy) {
-    await adminExec(`UPDATE hlstats_Users SET password = ? WHERE username = ?`, [hashPassword(password), user.username]);
   }
   if ((await readSecret(user.username, secret)) !== null) {
     const payload = Buffer.from(
@@ -225,7 +215,7 @@ export async function changePassword(username: string, current: string, next: st
   if (await blocked(ip)) return "blocked";
   if (next.length < 10 || next.length > 200) return "short";
   const [user] = await adminQuery<{ password: string }>(`SELECT password FROM hlstats_Users WHERE username = ?`, [username]);
-  if (!user || !(await verifyPassword(current, user.password)).ok) {
+  if (!user || !(await verifyPassword(current, user.password))) {
     fail(ip);
     return "wrong";
   }
@@ -247,7 +237,7 @@ export async function confirmIdentity(username: string, password: string, code: 
   const ip = await clientIp();
   if (await blocked(ip)) return "blocked";
   const [user] = await adminQuery<{ password: string }>(`SELECT password FROM hlstats_Users WHERE username = ?`, [username]);
-  if (!user || !(await verifyPassword(password, user.password)).ok) {
+  if (!user || !(await verifyPassword(password, user.password))) {
     fail(ip);
     return "wrong";
   }
