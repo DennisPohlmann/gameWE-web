@@ -197,6 +197,15 @@ website therefore computes some things itself:
   throttled; with a Steam Web API key (Admin → Settings → Steam) the Steam
   Web API is used instead (100 players per call), which is recommended for
   the player maps. "Fetch Steam profiles" on the same page turns it off.
+- **Events** (the `hlstats_Events_*` tables with a time: kills, chat,
+  connects, actions, ...) are kept by the collector for
+  `gamewe_event_keep_days` whole days (default 30, 0 = off; Admin → Settings
+  → Services → Recording); it deletes older ones every night. Everything the
+  website reads from them (the event lists, the profile's maps and opponents,
+  the map and team pages, the heatmaps) covers at most the kept days; which
+  pages that are is in the collector's
+  [CONFIG.md](https://github.com/DennisPohlmann/gameWE-collector/blob/main/docs/CONFIG.md#settings-in-hlstats_options).
+  Collectors before 1.19.0 delete nothing on their own.
 - **Activity chart** comes from `hlstats_Players_History`.
 - **Counter-Strike 2** logs no shots (there is no weaponstats plugin), so
   the ranking, profile, sessions, weapon, map, live and ban pages of a CS2
