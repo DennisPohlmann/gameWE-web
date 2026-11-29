@@ -3,7 +3,7 @@
 // the others and split when both run. Run with `npm test`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BAN_PERMANENT, banKind, banRowsIn, banSlots, mainReason, markKind, mergeBans, sortedBans, steamBanEntry, type BanEntry } from "../src/lib/ban-merge.ts";
+import { BAN_PERMANENT, banKind, banMatches, banRowsIn, banSlots, mainReason, markKind, mergeBans, sortedBans, steamBanEntry, type BanEntry } from "../src/lib/ban-merge.ts";
 
 const ban = (kind: BanEntry["kind"], at: number | null, reason = ""): BanEntry => ({ kind, at, dateText: "", reason, length: "", until: null });
 
@@ -91,4 +91,13 @@ test("a list is sorted once per key, until it is replaced", () => {
   const two = [...one];
   sortedBans(two, "n", sort(two));
   assert.equal(runs, 3);
+});
+
+test("bans search: player name or a ban reason, any case", () => {
+  const r = { player: { name: "Cheater42" }, reason: "Aimbot", bans: [ban("vac", 1), ban("sourcebans", 2, "Wallhack detected")] };
+  assert.equal(banMatches(r, "cheat"), true);
+  assert.equal(banMatches(r, " AIMBOT "), true);
+  assert.equal(banMatches(r, "wallhack"), true);
+  assert.equal(banMatches(r, ""), true);
+  assert.equal(banMatches(r, "spinbot"), false);
 });

@@ -95,3 +95,10 @@ export function sortedBans<R extends object>(rows: R[], key: string, sort: () =>
   byKey.set(key, sorted);
   return sorted;
 }
+
+// The bans page's search (?q): rows whose player name or one of whose ban
+// reasons holds the text, any case.
+export function banMatches(r: { player: { name: string | null }; reason: string; bans: { reason: string }[] }, q: string): boolean {
+  const s = q.trim().toLocaleLowerCase();
+  return [r.player.name ?? "", r.reason, ...r.bans.map((b) => b.reason)].some((v) => v.toLocaleLowerCase().includes(s));
+}

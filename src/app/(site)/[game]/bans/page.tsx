@@ -1,10 +1,12 @@
 import { rankingGate } from "@/lib/ranking-access";
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
-import { sortHeads } from "@/components/sort-head";
+import { SortInputs, sortHeads } from "@/components/sort-head";
 import { BanBadges, banKindLabel, banWhen, NameBanMark, sourcebansSearchUrl } from "@/components/ban-badges";
 import { Empty, Pager, PctBar, PlayerLink, ROW_OPTIONS, Section, TableWrap, pageParam, rowsParam, strParam } from "@/components/ui";
-import { banRowsIn, sortedBans } from "@/lib/ban-merge";
+import { banMatches, banRowsIn, sortedBans } from "@/lib/ban-merge";
+import { noAutofill } from "@/lib/autofill";
 import { getRankingBans, type BanRow } from "@/lib/bans";
 import { gameHasShots } from "@/lib/data";
 import { fmtDate, fmtNum, kpd, localeOf, ratio, steamIds } from "@/lib/format";
@@ -53,14 +55,16 @@ export default async function BansPage({ params, searchParams }: { params: Promi
   const [shots, { rows, sourcebans, sourcebansUrl, stored, always }] = await Promise.all([gameHasShots(game), getRankingBans(game, inactive)]);
   const sb = sourcebans ? { state: sourcebans } : null;
   // Only the type's names depend on the language.
-  const sorted = sortedBans(rows, `${order.sort === "type" ? lang : ""}|${order.sort}|${order.asc}`, () => sortRows(rows, values, order.sort, order.asc));
+  const q = strParam(sp.q);
+  const all = sortedBans(rows, `${order.sort === "type" ? lang : ""}|${order.sort}|${order.asc}`, () => sortRows(rows, values, order.sort, order.asc));
+  const sorted = q ? all.filter((r) => banMatches(r, q)) : all;
   // Only one page of rows is drawn; sorting covers all of them.
   const limit = rowsParam(sp.rows, PER_PAGE);
   const pages = Math.max(1, Math.ceil(sorted.length / limit));
   const page = Math.min(pageParam(sp.page), pages);
   const offset = (page - 1) * limit;
-  const keep = { view: inactive ? "inactive" : undefined, ...order.keep, rows: limit !== PER_PAGE ? limit : undefined };
-  const th = sortHeads(order, base, { view: keep.view, rows: keep.rows });
+  const keep = { view: inactive ? "inactive" : undefined, q: q || undefined, ...order.keep, rows: limit !== PER_PAGE ? limit : undefined };
+  const th = sortHeads(order, base, { view: keep.view, q: keep.q, rows: keep.rows });
   // VAC and SourceBans side by side whenever the site checks them (always).
 
   return (
@@ -76,11 +80,20 @@ export default async function BansPage({ params, searchParams }: { params: Promi
         </span>
       }
       aside={
-        sourcebansUrl ? (
-          <a href={`${sourcebansUrl}index.php?p=banlist`} target="_blank" rel="noopener noreferrer nofollow">
-            {t.sbOpen}
-          </a>
-        ) : null
+        <>
+          {sourcebansUrl ? (
+            <a href={`${sourcebansUrl}index.php?p=banlist`} target="_blank" rel="noopener noreferrer nofollow">
+              {t.sbOpen}
+            </a>
+          ) : null}
+          <Form className="search" action={base} role="search">
+            {inactive ? <input type="hidden" name="view" value="inactive" /> : null}
+            <input {...noAutofill} type="search" name="q" dir="auto" defaultValue={q} placeholder={t.searchBans} aria-label={t.searchBans} />
+            <SortInputs keep={order.keep} />
+            {keep.rows ? <input type="hidden" name="rows" value={keep.rows} /> : null}
+            <button type="submit">{t.search}</button>
+          </Form>
+        </>
       }
     >
       {!stored ? (
@@ -93,7 +106,7 @@ export default async function BansPage({ params, searchParams }: { params: Promi
         <p className="muted">{t.sbUnknown}</p>
       ) : null}
       {inactive ? <p className="lead">{t.inactiveHint}</p> : null}
-      {rows.length ? (
+      {sorted.length ? (
         <TableWrap>
           <table className="bans-table">
             <thead>
@@ -139,10 +152,10 @@ export default async function BansPage({ params, searchParams }: { params: Promi
           </table>
         </TableWrap>
       ) : null}
-      {rows.length ? (
+      {sorted.length ? (
         <Pager base={base} params={keep} page={page} pages={pages} total={sorted.length} rows={{ value: limit, options: ROW_OPTIONS }} locale={localeOf(lang)} labels={t} />
       ) : (
-        <Empty>{t.bansNone}</Empty>
+        <Empty>{q && rows.length ? t.noResults : t.bansNone}</Empty>
       )}
       <p className="muted">{t.bansHint}</p>
     </Section>
