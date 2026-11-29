@@ -524,7 +524,6 @@
   "ribbonToNext": "још {n} победа до: {cls}",
   "ribbonMaxed": "Достигнут највиши ниво",
   "ribbonLevel": "Ниво",
-  "sortBy": "Сортирај",
   "weaponsTotal": "Од укупно <b>{kills}</b> убистава са <b>{hs}</b> хедшотова",
   "killsPct": "Убиства %",
   "headshotsPct": "Хедшотови %",

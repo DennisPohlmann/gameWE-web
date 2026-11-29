@@ -524,7 +524,6 @@
   "ribbonToNext": "faltam {n} vitórias para {cls}",
   "ribbonMaxed": "Nível máximo alcançado",
   "ribbonLevel": "Nível",
-  "sortBy": "Ordenar",
   "weaponsTotal": "De um total de <b>{kills}</b> abates com <b>{hs}</b> headshots",
   "killsPct": "Abates %",
   "headshotsPct": "Headshots %",

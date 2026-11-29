@@ -386,7 +386,6 @@
   "ribbonToNext": "no {n} Sieg bis {cls}",
   "ribbonMaxed": "Höchschti Stufe erreicht",
   "ribbonLevel": "Stufe",
-  "sortBy": "Sortiere",
   "weaponsTotal": "Vo insgesamt <b>{kills}</b> Kills mit <b>{hs}</b> Headshots",
   "rolesTitle": "Rolle",
   "killsTotal": "Vo insgesamt <b>{kills}</b> Kills",

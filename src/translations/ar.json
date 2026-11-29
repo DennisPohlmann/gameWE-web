@@ -524,7 +524,6 @@
   "ribbonToNext": "باقي {n} انتصارات حتى {cls}",
   "ribbonMaxed": "بلغ أعلى درجة",
   "ribbonLevel": "الدرجة",
-  "sortBy": "ترتيب حسب",
   "weaponsTotal": "من مجموع <b>{kills}</b> قتلة مع <b>{hs}</b> طلقة رأس",
   "killsPct": "القتلات %",
   "headshotsPct": "طلقات الرأس %",

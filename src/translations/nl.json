@@ -524,7 +524,6 @@
   "ribbonToNext": "nog {n} overwinningen tot {cls}",
   "ribbonMaxed": "Hoogste niveau bereikt",
   "ribbonLevel": "Niveau",
-  "sortBy": "Sorteren",
   "weaponsTotal": "Van in totaal <b>{kills}</b> kills met <b>{hs}</b> headshots",
   "killsPct": "Kills %",
   "headshotsPct": "Headshots %",

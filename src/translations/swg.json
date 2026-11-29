@@ -353,7 +353,6 @@
   "ribbonToNext": "no {n} Sieg bis {cls}",
   "ribbonMaxed": "Höchschte Stufe gschafft",
   "ribbonLevel": "Stufe",
-  "sortBy": "Sortiera",
   "weaponsTotal": "Vo insgsamt <b>{kills}</b> Kills mit <b>{hs}</b> Headshots",
   "killsTotal": "Vo insgsamt <b>{kills}</b> Kills",
   "achieved": "Gschafft",

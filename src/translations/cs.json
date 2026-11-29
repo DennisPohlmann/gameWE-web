@@ -524,7 +524,6 @@
   "ribbonToNext": "ještě {n} výher do {cls}",
   "ribbonMaxed": "Dosažena nejvyšší třída",
   "ribbonLevel": "Třída",
-  "sortBy": "Řadit podle",
   "weaponsTotal": "Z celkem <b>{kills}</b> zabití s <b>{hs}</b> headshoty",
   "killsPct": "Zabití %",
   "headshotsPct": "Headshoty %",

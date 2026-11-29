@@ -524,7 +524,6 @@
   "ribbonToNext": "{n} more wins to {cls}",
   "ribbonMaxed": "Highest class reached",
   "ribbonLevel": "Class",
-  "sortBy": "Sort by",
   "weaponsTotal": "From a total of <b>{kills}</b> kills with <b>{hs}</b> headshots",
   "killsPct": "Kills %",
   "headshotsPct": "Headshots %",

@@ -524,7 +524,6 @@
   "ribbonToNext": "{cls} まであと {n} 勝",
   "ribbonMaxed": "最高クラスに到達",
   "ribbonLevel": "クラス",
-  "sortBy": "並べ替え",
   "weaponsTotal": "合計 <b>{kills}</b> キル、<b>{hs}</b> ヘッドショットのうち",
   "killsPct": "キル %",
   "headshotsPct": "ヘッドショット %",

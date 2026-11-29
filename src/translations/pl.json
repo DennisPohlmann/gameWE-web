@@ -524,7 +524,6 @@
   "ribbonToNext": "jeszcze {n} wygranych do: {cls}",
   "ribbonMaxed": "Osiągnięto najwyższy poziom",
   "ribbonLevel": "Poziom",
-  "sortBy": "Sortuj",
   "weaponsTotal": "Spośród łącznie <b>{kills}</b> zabójstw z <b>{hs}</b> headshotami",
   "killsPct": "Zabójstwa %",
   "headshotsPct": "Headshoty %",

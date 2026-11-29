@@ -524,7 +524,6 @@
   "ribbonToNext": "{cls} için {n} galibiyet daha",
   "ribbonMaxed": "En yüksek sınıfa ulaşıldı",
   "ribbonLevel": "Sınıf",
-  "sortBy": "Sırala",
   "weaponsTotal": "Toplam <b>{kills}</b> öldürme ve <b>{hs}</b> kafadan vuruştan",
   "killsPct": "Öldürme %",
   "headshotsPct": "Kafadan vuruş %",

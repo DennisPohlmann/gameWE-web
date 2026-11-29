@@ -524,7 +524,6 @@
   "ribbonToNext": "noch {n} Siege bis {cls}",
   "ribbonMaxed": "Höchste Stufe erreicht",
   "ribbonLevel": "Stufe",
-  "sortBy": "Sortieren nach",
   "weaponsTotal": "Von insgesamt <b>{kills}</b> Kills mit <b>{hs}</b> Headshots",
   "killsPct": "Kills %",
   "headshotsPct": "Headshots %",

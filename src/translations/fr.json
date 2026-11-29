@@ -524,7 +524,6 @@
   "ribbonToNext": "encore {n} victoires jusqu'à {cls}",
   "ribbonMaxed": "Niveau maximal atteint",
   "ribbonLevel": "Niveau",
-  "sortBy": "Trier",
   "weaponsTotal": "Sur un total de <b>{kills}</b> frags dont <b>{hs}</b> headshots",
   "killsPct": "Frags %",
   "headshotsPct": "Headshots %",

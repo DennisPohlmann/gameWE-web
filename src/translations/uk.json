@@ -524,7 +524,6 @@
   "ribbonToNext": "ще {n} перемог до {cls}",
   "ribbonMaxed": "Досягнуто найвищого класу",
   "ribbonLevel": "Клас",
-  "sortBy": "Сортувати",
   "weaponsTotal": "Із загальних <b>{kills}</b> вбивств і <b>{hs}</b> хедшотів",
   "killsPct": "Вбивства %",
   "headshotsPct": "Хедшоти %",

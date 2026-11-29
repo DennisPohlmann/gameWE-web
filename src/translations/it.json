@@ -524,7 +524,6 @@
   "ribbonToNext": "ancora {n} vittorie per {cls}",
   "ribbonMaxed": "Classe massima raggiunta",
   "ribbonLevel": "Classe",
-  "sortBy": "Ordina per",
   "weaponsTotal": "Su un totale di <b>{kills}</b> uccisioni con <b>{hs}</b> colpi alla testa",
   "killsPct": "Uccisioni %",
   "headshotsPct": "Colpi alla testa %",

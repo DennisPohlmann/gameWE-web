@@ -524,7 +524,6 @@
   "ribbonToNext": "{cls}까지 {n}승 남음",
   "ribbonMaxed": "최고 등급 달성",
   "ribbonLevel": "등급",
-  "sortBy": "정렬",
   "weaponsTotal": "총 <b>{kills}</b> 킬, <b>{hs}</b> 헤드샷 중",
   "killsPct": "킬 %",
   "headshotsPct": "헤드샷 %",

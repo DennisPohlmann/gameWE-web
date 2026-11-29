@@ -524,7 +524,6 @@
   "ribbonToNext": "ещё {n} побед до ступени «{cls}»",
   "ribbonMaxed": "Достигнута высшая ступень",
   "ribbonLevel": "Ступень",
-  "sortBy": "Сортировка",
   "weaponsTotal": "Всего <b>{kills}</b> убийств, из них <b>{hs}</b> хедшотов",
   "killsPct": "Убийства %",
   "headshotsPct": "Хедшоты %",

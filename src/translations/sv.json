@@ -524,7 +524,6 @@
   "ribbonToNext": "{n} vinster till {cls}",
   "ribbonMaxed": "Högsta klass uppnådd",
   "ribbonLevel": "Klass",
-  "sortBy": "Sortera efter",
   "weaponsTotal": "Av totalt <b>{kills}</b> kills med <b>{hs}</b> huvudskott",
   "killsPct": "Kills %",
   "headshotsPct": "Huvudskott %",

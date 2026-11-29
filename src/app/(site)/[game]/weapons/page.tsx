@@ -1,10 +1,8 @@
 import { rankingGate } from "@/lib/ranking-access";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AutoForm } from "@/components/auto-form";
 import { Rich } from "@/components/rich";
 import { Empty, PctBar, Section, SortTh, TableWrap, strParam } from "@/components/ui";
-import { noAutofill } from "@/lib/autofill";
 import { getWeapons, type WeaponRow } from "@/lib/data";
 import { fmtNum } from "@/lib/format";
 import { fill, getDict } from "@/lib/i18n";
@@ -16,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
-// Sort keys of the column heads and the select; default most kills first.
+// Sort keys of the column heads; default most kills first.
 const SORTS: Record<string, (w: WeaponRow) => number | string> = {
   code: (w) => w.code.toLowerCase(),
   name: (w) => weaponName(w).toLowerCase(),
@@ -54,31 +52,9 @@ export default async function WeaponsPage({ params, searchParams }: { params: Pr
   const base = `/${game}/weapons`;
   const sortProps = { current: sort, asc: flipped, base, params: { sort } };
   const th = (label: string, k: string, cls = "num") => <SortTh label={label} sortKey={k} className={cls} {...sortProps} />;
-  const sortNames: [string, string][] = [
-    ["kills", t.kills],
-    ["headshots", t.headshotsLabel],
-    ["hpk", t.hpkShort],
-    ["modifier", t.modifier],
-    ["code", t.weapon],
-    ["name", t.name],
-  ];
 
   return (
-    <Section
-      title={t.weapons}
-      aside={
-        <AutoForm action={base} className="search">
-          <select {...noAutofill} name="sort" defaultValue={sort} aria-label={t.sortBy}>
-            {sortNames.map(([k, label]) => (
-              <option key={k} value={k}>
-                {t.sortBy}: {label}
-              </option>
-            ))}
-          </select>
-          <button type="submit">{t.show}</button>
-        </AutoForm>
-      }
-    >
+    <Section title={t.weapons}>
       {rows.length ? (
         <>
           <p className="lead">

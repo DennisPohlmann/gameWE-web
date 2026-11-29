@@ -524,7 +524,6 @@
   "ribbonToNext": "還需 {n} 次獲勝升至 {cls}",
   "ribbonMaxed": "已達到最高等級",
   "ribbonLevel": "等級",
-  "sortBy": "排序",
   "weaponsTotal": "共 <b>{kills}</b> 次擊殺，其中 <b>{hs}</b> 次爆頭",
   "killsPct": "擊殺 %",
   "headshotsPct": "爆頭 %",
