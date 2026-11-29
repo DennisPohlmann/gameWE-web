@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { request } from "node:http";
 import { test } from "node:test";
@@ -105,6 +105,12 @@ test("forwarded addresses count only from a trusted proxy", async () => {
   assert.equal((await seen("127.0.0.0/8"))["x-forwarded-for"], "203.0.113.7");
 });
 
+test("an invalid TRUSTED_PROXIES entry is named by its position, not its value", () => {
+  const r = spawnSync(process.execPath, ["-r", "./scripts/access-log.cjs", "-e", ""], { env: { PATH: process.env.PATH, ACCESS_LOG: "off", TRUSTED_PROXIES: "127.0.0.1,not-an-ip" } as Record<string, string | undefined> as NodeJS.ProcessEnv, encoding: "utf8" });
+  assert.match(r.stderr, /TRUSTED_PROXIES: ignoring entry 2\n/);
+  assert.doesNotMatch(r.stderr, /not-an-ip/);
+});
+
 test("every ranking page checks the ranking, not only the layout", () => {
   for (const f of ["players/page.tsx", "weapons/page.tsx", "chat/page.tsx", "bans/page.tsx"]) assert.match(src(`src/app/(site)/[game]/${f}`), /await rankingGate\(\(await params\)\.game\)/, f);
   assert.match(src("src/app/(site)/[game]/servers/[id]/page.tsx"), /rankingShown\(s\.game\)/);
@@ -113,8 +119,14 @@ test("every ranking page checks the ranking, not only the layout", () => {
 
 test("a cut-off password hash signs nobody in, and unknown names cost the same", () => {
   const auth = src("src/lib/auth.ts");
-  assert.match(auth, /want\.length < 32\) return \{ ok: false/);
-  assert.match(auth, /verifyPassword\(password, user \? user\.password : DUMMY_HASH\)/);
+  assert.match(auth, /want\.length < 32\) return false;/);
+  assert.match(auth, /const ok = await verifyPassword\(password, user \? user\.password : DUMMY_HASH\)/);
+});
+
+test("only scrypt hashes sign in: an old HLstatsX MD5 hash is refused, not checked", () => {
+  const auth = src("src/lib/auth.ts");
+  assert.match(auth, /if \(pw\.length > PASSWORD_MAX \|\| !stored\.startsWith\("scrypt\$"\)\) return false;/);
+  assert.doesNotMatch(auth, /createHash\(/);
 });
 
 test("database sessions: backslash escaping holds, public statements have a deadline", () => {

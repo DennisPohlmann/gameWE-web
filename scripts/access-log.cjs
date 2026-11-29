@@ -18,11 +18,12 @@ const http = require("node:http");
 const net = require("node:net");
 
 const trusted = new net.BlockList();
-for (const entry of (process.env.TRUSTED_PROXIES ?? "127.0.0.1,::1").split(",")) {
+for (const [i, entry] of (process.env.TRUSTED_PROXIES ?? "127.0.0.1,::1").split(",").entries()) {
   const [addr, bits] = entry.trim().split("/");
   const family = net.isIP(addr) === 6 ? "ipv6" : net.isIP(addr) === 4 ? "ipv4" : null;
   if (!family) {
-    if (entry.trim()) console.error(`TRUSTED_PROXIES: ignoring "${entry.trim()}"`);
+    // Only the position: CodeQL counts a TRUSTED_* value as sensitive (js/clear-text-logging).
+    if (entry.trim()) console.error(`TRUSTED_PROXIES: ignoring entry ${i + 1}`);
     continue;
   }
   if (bits === undefined) trusted.addAddress(addr, family);
