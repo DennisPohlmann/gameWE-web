@@ -805,7 +805,8 @@ menu button), and lists turn into cards on narrow screens:
 - **Settings** (`/admin/settings/<page>`): one page per topic, each with its
   own save bar: Website (general, design & logo, header & links, maps &
   events, search engines, privacy), Services (voice server, SourceBans, Steam, monitoring,
-  API, notifications, recording: server load and when a visit ends), Moderation (chat,
+  API, notifications, recording: server load, when a visit ends and how many days the
+  collector keeps the events, `gamewe_event_keep_days`), Moderation (chat,
   IP addresses), Access (users, my account & 2FA) and Advanced (all options
   (raw)). The points and the in-game commands are in the Rankings area, under
   "Rankings" at the bottom of its menu (same addresses,
@@ -823,7 +824,7 @@ What the admin area edits:
 - **Settings:** the website settings and the collector's `gamewe_*` options
   (points per kill, headshot bonus, penalties, win triggers, chat and IP
   storage, in-game commands, RCON timeout, the players' own stats reset, points
-  in the console and actions in the chat). The collector picks them up within
+  in the console and actions in the chat, the days the events are kept). The collector picks them up within
   a minute. A page saves only its own settings. All other `hlstats_Options`
   rows (own, old HLstatsX and obsolete keys) are on Advanced → All options
   (raw), where they can be changed, deleted or added; TOTP secrets are never
