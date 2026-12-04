@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { PATH_HEADER } from "@/lib/canonical";
 import { GameNav } from "@/components/nav";
+import type { IconName } from "@/components/icons";
 import { VoiceBox } from "@/components/voice-box";
 import { currentAdmin } from "@/lib/auth";
 import { getGame } from "@/lib/data";
@@ -37,20 +38,20 @@ export default async function GameLayout({ children, params }: { children: React
   const theme = skin ? await themeStyle(skin, true) : null;
   // In groups: the start page and who plays, honours, the game's statistics,
   // what happens on the servers (events, chat), the rest.
-  const items = [
-    { href: "", label: t.servers, icon: "🖥" },
-    { href: "/players", label: t.players, icon: "👤" },
-    { href: "/clans", label: t.clans, icon: "👥" },
-    ...((await hallOfFameShown(game.code)) ? [{ href: "/hall-of-fame", label: t.hallOfFame, icon: "⭐" }] : []),
-    { href: "/awards", label: t.awards, icon: "🏆" },
-    { href: "/weapons", label: t.weapons, icon: "🔫" },
-    { href: "/actions", label: t.actions, icon: "🎯" },
-    { href: "/maps", label: t.maps, icon: "🗺" },
-    { href: "/teams", label: t.teams, icon: "🚩" },
-    ...(gameEvents !== "off" ? [{ href: "/events", label: t.events, icon: "⚡" }] : []),
-    ...(chatPublic ? [{ href: "/chat", label: t.chat, icon: "💬" }] : []),
-    { href: "/misc", label: t.misc, icon: "📊" },
-    { href: "/bans", label: t.bans, icon: "🚫" },
+  const items: { href: string; label: string; icon: IconName }[] = [
+    { href: "", label: t.servers, icon: "servers" },
+    { href: "/players", label: t.players, icon: "players" },
+    { href: "/clans", label: t.clans, icon: "clans" },
+    ...((await hallOfFameShown(game.code)) ? [{ href: "/hall-of-fame", label: t.hallOfFame, icon: "star" as const }] : []),
+    { href: "/awards", label: t.awards, icon: "trophy" },
+    { href: "/weapons", label: t.weapons, icon: "weapons" },
+    { href: "/actions", label: t.actions, icon: "actions" },
+    { href: "/maps", label: t.maps, icon: "maps" },
+    { href: "/teams", label: t.teams, icon: "teams" },
+    ...(gameEvents !== "off" ? [{ href: "/events", label: t.events, icon: "events" as const }] : []),
+    ...(chatPublic ? [{ href: "/chat", label: t.chat, icon: "chat" as const }] : []),
+    { href: "/misc", label: t.misc, icon: "misc" },
+    { href: "/bans", label: t.bans, icon: "bans" },
   ];
   return (
     <>

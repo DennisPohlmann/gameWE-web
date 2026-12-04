@@ -242,6 +242,9 @@ all compatible with GPL-3.0-or-later.
 | Path | Component | License |
 |------|-----------|---------|
 | `public/flags/*.svg` (except `unknown.svg`, gameWE's own placeholder) and `public/flags/sprite.png` (all of them in one picture, made by `scripts/flags-sprite.mjs`) | flag-icons 7.2.3 by Panayiotis Lipiridis, https://github.com/lipis/flag-icons | MIT, text in `public/flags/LICENSE.txt` |
+| `public/emoji/*.svg` | Twemoji 17.0.2 graphics, Copyright Twitter, Inc and other contributors, https://github.com/jdecked/twemoji (files renamed after their use, unchanged) | CC-BY 4.0, text in `public/emoji/LICENSE.txt` |
+| `public/os/linux.png` | Tux by Larry Ewing in the SVG drawing of Garrett LeSage, https://github.com/garrett/Tux, scaled to 96 px | CC0 1.0 (public domain) |
+| `public/os/freebsd.svg` | gameWE's own drawing of the FreeBSD orb (not the official logo; FreeBSD is a registered trademark of The FreeBSD Foundation) | GPL-3.0-or-later |
 | `public/icon*.png`, `public/icon.svg`, `public/apple-touch-icon.png`, `public/avatar-unknown.svg` | gameWE's own graphics | GPL-3.0-or-later |
 | `public/games/<code>/icon.png` without an `icon.svg` beside it | the games' own icons before the server names, supplied by the maintainer; the artwork of Valve Corporation, the Zombie Panic Team and the rights holders of the other mod games, whose names are their trademarks | Valve's: Steam Subscriber Agreement, section 2.D, https://store.steampowered.com/agreement; Zombie Panic! Source: All Rights Reserved (https://zombiepanicsource.com/); the other mod games': all rights with the rights holder of the game; see each folder's `LICENSE.txt` |
 | `public/games/<code>/icon.svg` and the `icon.png` made from it | gameWE's own drawing of a game icon (not the game's official logo) | GPL-3.0-or-later |

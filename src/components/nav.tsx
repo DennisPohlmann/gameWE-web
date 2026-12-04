@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { Icon, type IconName } from "./icons";
 
 // The "Sections" block of a ranking: icon and name per section, as on gameME.
 // A link prefetches its page (up to the ranking's loading.tsx, as the pages
 // are dynamic) when the pointer reaches it, a finger touches it or it gets
 // focus, so the click shows the skeleton at once. Not all of them on every
 // page view: that were 20 extra server requests per view (589 ms server time).
-export function GameNav({ game, items }: { game: string; items: { href: string; label: string; icon: string }[] }) {
+export function GameNav({ game, items }: { game: string; items: { href: string; label: string; icon: IconName }[] }) {
   const path = usePathname();
   const router = useRouter();
   return (
@@ -28,7 +29,7 @@ export function GameNav({ game, items }: { game: string; items: { href: string; 
               aria-current={active ? "page" : undefined}
             >
               <span className="sec-icon" aria-hidden="true">
-                {it.icon}
+                <Icon name={it.icon} />
               </span>
               {it.label}
             </Link>

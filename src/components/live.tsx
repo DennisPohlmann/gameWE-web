@@ -5,7 +5,7 @@ import { countryName, fmtDuration, fmtNum, fmtPct, nowUnix, ratio } from "@/lib/
 import { baseGameOf } from "@/lib/games";
 import type { Dict, Lang } from "@/lib/i18n";
 import { playerCount } from "@/lib/player-count";
-import { LINUX_SVG, vacStateHtml, WINDOWS_SVG } from "@/lib/server-icons";
+import { osIcon, vacStateHtml } from "@/lib/server-icons";
 import { MapLink } from "./map-link";
 import { PlayerCount } from "./player-count";
 import { Flag, GameIcon, SortTh } from "./ui";
@@ -129,23 +129,21 @@ export function ServerTable({
   );
 }
 
-// Version number, a space, the OS icon ("Linux" / "Windows" as title).
+// Version number, a space, the OS icon (the OS name as title).
 // The icons are constant markup of server-icons.ts.
 function ServerVersion({ version, os }: { version: string; os: string }) {
-  const icon = os === "linux" ? { svg: LINUX_SVG, name: "Linux" } : os === "windows" ? { svg: WINDOWS_SVG, name: "Windows" } : null;
-  if (!version && !icon && os !== "mac") return <>-</>;
+  const icon = osIcon(os);
+  if (!version && !icon) return <>-</>;
   return (
     <>
       {version || "-"}{" "}
-      {icon ? (
-        <span className="os-mark" title={icon.name} role="img" aria-label={icon.name} dangerouslySetInnerHTML={{ __html: icon.svg }} />
-      ) : os === "mac" ? (
-        <span className="os-mark muted" title="macOS">
-          macOS
-        </span>
-      ) : null}
+      {icon ? <OsMark icon={icon} /> : null}
     </>
   );
+}
+
+function OsMark({ icon }: { icon: { html: string; name: string } }) {
+  return <span className="os-mark" title={icon.name} role="img" aria-label={icon.name} dangerouslySetInnerHTML={{ __html: icon.html }} />;
 }
 
 // "VAC" with a green shield and a check mark when the server is

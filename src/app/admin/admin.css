@@ -426,6 +426,7 @@ select { padding-inline-end: 28px; }
 .hl-name { font-weight: 600; }
 .hl-badge { font-size: 11px; padding: 1px 8px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); }
 .hl-badge-edit { border-style: dashed; }
+.hl-badge .ico { width: 1.1em; height: 1.1em; vertical-align: -0.2em; }
 .hl-actions { margin-inline-start: auto; display: flex; gap: 4px; }
 .hl-actions .button { padding: 3px 9px; }
 .hl-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px; }

@@ -4,6 +4,7 @@ import { useState, type DragEvent } from "react";
 import { LINK_SLOTS, type LinkProblem, type TabId, homeValue, linkProblem } from "@/lib/header-links";
 import type { AdminDict } from "@/lib/admin-i18n";
 import { noAutofill } from "@/lib/autofill";
+import { Icon } from "./icons";
 
 // The header tabs of Admin → Settings as one ordered list: move with the
 // arrows or by dragging, rename Home and the own links, add and remove own
@@ -155,7 +156,7 @@ export function HeaderLinksEditor({ initial, homeName, text, badField }: { initi
                 <strong className="hl-name"><bdi>{name}</bdi></strong>
                 {r.kind === "builtin" || r.kind === "sourcebans" ? (
                   <span className="hl-badge" title={r.kind === "builtin" ? text.hlBuiltinHint : text.hlSourcebansHint}>
-                    🔒 {text.hlBuiltin}
+                    <Icon name="lock" /> {text.hlBuiltin}
                   </span>
                 ) : (
                   <span className="hl-badge hl-badge-edit">{r.kind === "home" ? text.hlHome : text.hlCustom}</span>

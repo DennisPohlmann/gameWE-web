@@ -49,6 +49,7 @@ const BROWSER = [
   ["Inter", "font", "node_modules/@fontsource/inter/LICENSE"],
   ["Noto Sans", "font", "node_modules/@fontsource/noto-sans/LICENSE"],
   ["flag-icons", "country flags", "public/flags/LICENSE.txt"],
+  ["Twemoji graphics (Copyright Twitter, Inc and other contributors)", "pictures instead of emoji", "public/emoji/LICENSE.txt"],
   ["Feather Icons", "icons in the admin area", "src/components/admin/FEATHER-LICENSE.txt"],
 ];
 writeFileSync(

@@ -3,7 +3,7 @@ import type { MapMarker, ServerEntry, ServerMarker } from "@/components/player-m
 import { basePath } from "./base-path";
 import type { MapPlayer, MapServer } from "./data";
 import { FLAG_CODES, flagPos } from "./flag-codes";
-import { flagEmoji, fmtDate, fmtDuration, fmtNum, kpd } from "./format";
+import { fmtDate, fmtDuration, fmtNum, kpd } from "./format";
 import type { Dict, Lang } from "./i18n";
 
 // Markers for the player map: avatar, link and the hover lines per player.
@@ -27,7 +27,7 @@ export function mapMarkers(players: (MapPlayer & { server?: string | null; serve
       podium: p.rank && p.rank <= 3 ? (p.rank as 1 | 2 | 3) : undefined,
       flag: svg ? flagPos(code) : undefined,
       lines: [
-        svg ? name : `${flagEmoji(p.flag)} ${name}`.trim(),
+        name,
         [p.city, p.country].filter(Boolean).join(", "),
         `${p.rank ? `${t.rank}: ${fmtNum(p.rank, lang)} · ` : ""}${t.points}: ${fmtNum(p.skill, lang)} · ${t.kills}: ${fmtNum(p.kills, lang)} · ${t.kpd}: ${kpd(p.kills, p.deaths).toFixed(2)}`,
         p.server ? `${t.server}: ${p.server}` : `${t.lastConnect}: ${fmtDate(p.last_event, lang)}`,
@@ -48,7 +48,7 @@ export function serverMarkers(servers: MapServer[], game: string, t: Dict): Serv
     const code = (s.country_code ?? "").trim().toLowerCase();
     const svg = FLAG_CODES.has(code);
     const entry: ServerEntry = {
-      name: svg ? name : `${flagEmoji(code)} ${name}`.trim(),
+      name,
       id: s.serverId,
       href: `${basePath}/${game}/servers/${s.serverId}`,
       online: s.online,

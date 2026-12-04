@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServerFlag } from "@/components/live";
+import { osIcon } from "@/lib/server-icons";
 import { SigCode } from "@/components/sig-code";
 import { bannerChoices } from "@/lib/banners/options";
 import { TsPassword } from "@/components/ts-password";
@@ -10,6 +11,7 @@ import { getDict, type Dict, type Lang } from "@/lib/i18n";
 import { imageStyles } from "@/lib/image-theme";
 import { statsOrigin } from "@/lib/site-url";
 import { getVoiceDetail, type VoiceChannel, type VoiceOs } from "@/lib/voice";
+import { Icon } from "@/components/icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [{ t }, v] = await Promise.all([getDict(), getVoiceDetail()]);
@@ -144,30 +146,12 @@ export default async function VoicePage() {
   );
 }
 
-// Operating system of the server with a small symbol (drawn here, no logos).
+// Operating system of the server: its name and icon (constant markup of server-icons.ts).
 function OsName({ os }: { os: VoiceOs }) {
-  const icon =
-    os === "Windows" ? (
-      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" className="os-icon">
-        <path fill="#3c8de0" d="M1 2.5l6-.9V7.5H1zM8 1.4l7-1v7.1H8zM1 8.5h6v5.9l-6-.9zM8 8.5h7v7.1l-7-1z" />
-      </svg>
-    ) : os === "Linux" ? (
-      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" className="os-icon">
-        <ellipse cx="8" cy="9.5" rx="5" ry="6" fill="#222" stroke="#ccc" strokeWidth="0.8" />
-        <ellipse cx="8" cy="11" rx="3" ry="3.8" fill="#eee" />
-        <circle cx="6.5" cy="6" r="0.9" fill="#fff" />
-        <circle cx="9.5" cy="6" r="0.9" fill="#fff" />
-        <path d="M6.6 7.6h2.8L8 9z" fill="#f5b400" />
-      </svg>
-    ) : os === "FreeBSD" ? (
-      <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" className="os-icon">
-        <circle cx="8" cy="9" r="6" fill="#ab2b28" />
-        <path d="M2.5 5.5L1 1l4 2.5zM13.5 5.5L15 1l-4 2.5z" fill="#ab2b28" />
-      </svg>
-    ) : null;
+  const icon = osIcon(os);
   return (
     <>
-      {os} {icon}
+      {os} {icon ? <span className="os-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon.html }} /> : null}
     </>
   );
 }
@@ -196,7 +180,14 @@ function Channels({ list, t }: { list: VoiceChannel[]; t: Dict }) {
           ) : (
             <div className="voice-channel" title={c.topic || undefined}>
               <span className="voice-ch-icon" aria-hidden="true" /> <bdi>{c.name}</bdi>
-              {c.password ? <span className="muted" title={t.password}> 🔒</span> : null}
+              {c.password ? (
+                <>
+                  {" "}
+                  <span className="muted" title={t.password} role="img" aria-label={t.password}>
+                    <Icon name="lock" />
+                  </span>
+                </>
+              ) : null}
               {c.count && !c.clients.length ? <span className="muted"> ({c.count})</span> : null}
             </div>
           )}

@@ -152,8 +152,8 @@ img { border: 0; vertical-align: middle; }
 /* Server version OS icon and VAC shield (server-icons.ts): 1em, in the text
    colour of the row or hover box (currentColor), so they fit every skin. */
 .os-mark, .vac-mark { display: inline-block; line-height: 0; vertical-align: -0.15em; }
-.os-mark.muted { color: var(--muted); line-height: inherit; vertical-align: baseline; font-size: 0.9em; }
 .os-mark svg { display: block; }
+.os-mark .os-img { display: block; width: auto; height: 1.15em; }
 /* VAC state: shield with a check mark (green) or a cross (red) and the word
    "VAC" in bold, in the skin's good / bad colour. */
 .vac-mark { display: inline-flex; align-items: center; gap: 3px; line-height: 1; vertical-align: middle; font-weight: bold; white-space: nowrap; }
@@ -537,9 +537,8 @@ th.no-lb { border-inline-start: 0; }
   line-height: 21px;
   text-decoration: none;
 }
-.icon-players::before { content: "👤"; }
-.icon-clans::before { content: "👥"; }
-
+/* Twemoji pictures (components/icons.tsx) at the size of the text. */
+.ico { width: 1.2em; height: 1.2em; vertical-align: -0.25em; }
 .srv-full { color: #ff0000; }
 .srv-nempty { color: #0080c0; }
 .srv-empty { color: #000; }
@@ -590,7 +589,6 @@ ul.sections a.active { color: var(--accent-text); }
   font-size: 11px;
   line-height: 21px;
 }
-/* color: 🖥 and 🗺 are text glyphs and would take the orange link colour. */
 ul.sections a.active .sec-icon { background: radial-gradient(circle at 35% 30%, #ffb066, #c25e00); color: #fff; }
 
 /* Label/value tables of the info pages. */
@@ -1468,7 +1466,6 @@ details.ts-lock[open] { flex-wrap: wrap; }
 
 /* voice server detail page (/voice): channel tree */
 .voice-side > table + table { margin-top: 12px; }
-.os-icon { vertical-align: -1px; }
 .voice-tree p { margin: 6px 0 0; }
 .voice-tree ul { list-style: none; margin: 0; padding: 0 0 0 16px; }
 .voice-tree > ul { padding-inline-start: 0; }

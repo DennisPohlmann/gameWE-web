@@ -290,12 +290,20 @@ export function SortTh({
   );
 }
 
-// |◀ and ▶| drawn as SVG: the text glyphs for them (⏮ ⏭) differ too much
-// between fonts and become emoji on phones.
+// |◀, ◀, ▶ and ▶| drawn as SVG: the text glyphs for them (⏮ ◀ ▶ ⏭) differ
+// too much between fonts and become emoji on phones.
 function PagerEdge({ last }: { last: boolean }) {
   return (
     <svg className="pager-edge" viewBox="0 0 12 12" aria-hidden="true">
       <path fill="currentColor" d={last ? "M9 1.5h2v9H9zM1 1.5v9L8.5 6z" : "M1 1.5h2v9H1zM11 1.5v9L3.5 6z"} />
+    </svg>
+  );
+}
+
+function PagerStep({ next }: { next: boolean }) {
+  return (
+    <svg className="pager-edge" viewBox="0 0 12 12" aria-hidden="true">
+      <path fill="currentColor" d={next ? "M2.5 1.5v9L10 6z" : "M9.5 1.5v9L2 6z"} />
     </svg>
   );
 }
@@ -366,19 +374,23 @@ export function Pager({
           )}
           {page > 1 ? (
             <Link prefetch={false} href={withParams(base, params, { page: page - 1 > 1 ? page - 1 : undefined })} aria-label={labels.prev} title={labels.prev}>
-              ◀
+              <PagerStep next={false} />
               <LinkPending />
             </Link>
           ) : (
-            <span className="disabled" aria-hidden="true">◀</span>
+            <span className="disabled" aria-hidden="true">
+              <PagerStep next={false} />
+            </span>
           )}
           {next ? (
             <Link prefetch={false} href={withParams(base, params, { page: page + 1 })} aria-label={labels.next} title={labels.next}>
-              ▶
+              <PagerStep next />
               <LinkPending />
             </Link>
           ) : (
-            <span className="disabled" aria-hidden="true">▶</span>
+            <span className="disabled" aria-hidden="true">
+              <PagerStep next />
+            </span>
           )}
           {next ? (
             <Link prefetch={false} href={withParams(base, params, { page: pages })} aria-label={labels.lastPage} title={labels.lastPage}>

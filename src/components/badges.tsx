@@ -102,12 +102,7 @@ export function RankBadge({
     if (k === "2LT" || k === "1LT") return <rect x="18" y="6" width="12" height="36" rx="2" fill={k === "2LT" ? gold : "#d8d8d8"} stroke="#666" />;
     if (k === "CPT") return [0, 1].map((i) => <rect key={i} x={13 + i * 13} y="6" width="9" height="36" rx="2" fill="#d8d8d8" stroke="#666" />);
     if (k === "MAJ" || k === "LTC") return <polygon points={leaf()} fill={k === "MAJ" ? gold : "#d8d8d8"} stroke="#666" />;
-    if (k === "COL")
-      return plain ? (
-        <path d="M24 14 L28 20 L42 14 L36 24 L30 26 L28 36 L24 32 L20 36 L18 26 L12 24 L6 14 L20 20 Z" fill="#d8d8d8" stroke="#666" />
-      ) : (
-        <text x="24" y="31" textAnchor="middle" fontSize="20" fill="#d8d8d8">🦅</text>
-      );
+    if (k === "COL") return <path d="M24 14 L28 20 L42 14 L36 24 L30 26 L28 36 L24 32 L20 36 L18 26 L12 24 L6 14 L20 20 Z" fill="#d8d8d8" stroke="#666" />;
     const ch = ENLISTED_CHEVRONS[k];
     if (ch) {
       return (

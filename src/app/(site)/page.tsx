@@ -4,6 +4,7 @@ import { MiniAvatar } from "@/components/mini-avatar";
 import { externalImage } from "@/lib/consent";
 import { getConsent } from "@/lib/consent-server";
 import { sortHeads } from "@/components/sort-head";
+import { Icon } from "@/components/icons";
 import { Flag, GameIcon, Skeleton } from "@/components/ui";
 import { basePath } from "@/lib/base-path";
 import { LineChart } from "@/components/chart";
@@ -110,12 +111,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
                     </td>
                     <td className="no-lb right">
                       <Link prefetch={false} className="icon-link" href={`/${r.code}/players`}>
-                        <span className="icon icon-players" aria-hidden="true" />
+                        <span className="icon" aria-hidden="true">
+                          <Icon name="players" />
+                        </span>
                         {/* On phones only the round icon, the word stays for screen readers. */}
                         <span className="icon-link-text">{t.players}</span>
                       </Link>
                       <Link prefetch={false} className="icon-link" href={`/${r.code}/clans`}>
-                        <span className="icon icon-clans" aria-hidden="true" />
+                        <span className="icon" aria-hidden="true">
+                          <Icon name="clans" />
+                        </span>
                         <span className="icon-link-text">{t.clans}</span>
                       </Link>
                     </td>

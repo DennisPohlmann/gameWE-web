@@ -54,6 +54,8 @@ const SOFTWARE: Row[] = [
 
 const ASSETS: Row[] = [
   ["flag-icons (Panayiotis Lipiridis)", "https://github.com/lipis/flag-icons", "MIT", "Länderflaggen", "Country flags"],
+  ["Twemoji (Twitter, Inc. and other contributors, jdecked)", "https://github.com/jdecked/twemoji", "CC-BY 4.0", "Symbole statt Emoji (Abschnitte, Startseite, Ruhmeshalle, Schloss)", "Pictures instead of emoji (sections, start page, hall of fame, lock)"],
+  ["Tux (Larry Ewing, Zeichnung von Garrett LeSage)", "https://github.com/garrett/Tux", "CC0 1.0", "Linux-Symbol beim Betriebssystem der Server", "Linux icon at the servers' operating system"],
   ["Geist (Vercel)", "https://github.com/vercel/geist-font", "SIL OFL 1.1", "Schrift in Signatur und Banner", "Font in signature and banner"],
   ["Feather Icons (Cole Bemis)", "https://github.com/feathericons/feather", "MIT", "Symbole im Admin-Bereich (teils nachgezeichnet)", "Icons in the admin area (partly redrawn)"],
   ["Boltobserv (boltgolt, simpleradar)", "https://github.com/boltgolt/boltobserv", "GPL-3.0", "Vorlage der CS2-Kartenbilder unter der Heatmap (neu gezeichnet)", "Source of the CS2 map pictures under the heatmap (redrawn)"],

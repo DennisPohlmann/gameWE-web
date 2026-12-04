@@ -11,6 +11,7 @@ import { getHallOfFame, hallOfFameShown, hallSteam, nextHallReset, periodLabel, 
 import { fill, getDict, type Dict, type Lang } from "@/lib/i18n";
 import { externalImage } from "@/lib/consent";
 import { getConsent } from "@/lib/consent-server";
+import { Icon } from "@/components/icons";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getDict()).t.hallOfFame };
@@ -137,7 +138,7 @@ function Period({ game, row, steam, t, lang, locale }: { game: string; row: Hall
       title={
         <>
           <span className="hof-laurel" aria-hidden="true">
-            🏆
+            <Icon name="trophy" />
           </span>{" "}
           {periodLabel(row, locale, t.hofWeek)}
         </>
