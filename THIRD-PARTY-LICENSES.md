@@ -18,17 +18,24 @@ The same list with versions is generated from `package-lock.json` by
 `scripts/licenses.mjs` before every build (`src/lib/npm-licenses.json`, shown
 on `/licenses` without the versions); `npm test` fails when a package of it is missing here or its
 version differs. Optional platform packages that are not installed on
-linux-x64 (other `@img/sharp-*` and `@next/swc-*` builds) are left out; they
-carry the same licenses as their linux-x64 counterparts.
+linux-x64 (other `@img/sharp-*`, `@next/swc-*` and
+`@next/safe-image-optimization-*` builds) are left out; they carry the same
+licenses as their linux-x64 counterparts. The `@next/safe-image-optimization-*`
+binaries contain compiled Rust crates (MIT, BSD-2-Clause, BSD-3-Clause, 0BSD,
+CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
+`THIRD-PARTY-NOTICES.txt`.
 
 ### MIT
 
 | Package | Version | Project |
 |---------|---------|---------|
-| next | 16.4.6 | https://github.com/vercel/next.js |
-| @next/env | 16.4.6 | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-gnu | 16.4.6 | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-musl | 16.4.6 | https://github.com/vercel/next.js |
+| next | 16.5.0 | https://github.com/vercel/next.js |
+| @next/env | 16.5.0 | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-gnu | 16.5.0 | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-musl | 16.5.0 | https://github.com/vercel/next.js |
+| @next/safe-image-optimization | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
+| @next/safe-image-optimization-linux-x64-gnu | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
+| @next/safe-image-optimization-linux-x64-musl | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
 | react | 19.3.1 | https://github.com/facebook/react |
 | react-dom | 19.3.1 | https://github.com/facebook/react |
 | scheduler | 0.28.0 | https://github.com/facebook/react |
@@ -37,7 +44,7 @@ carry the same licenses as their linux-x64 counterparts.
 | styled-jsx | 5.1.6 | https://github.com/vercel/styled-jsx |
 | postcss | 8.5.23 | https://github.com/postcss/postcss |
 | nanoid | 3.3.20 | https://github.com/ai/nanoid |
-| mysql2 | 3.26.0 | https://github.com/sidorares/node-mysql2 |
+| mysql2 | 3.26.1 | https://github.com/sidorares/node-mysql2 |
 | aws-ssl-profiles | 1.1.2 | https://github.com/mysqljs/aws-ssl-profiles |
 | sql-escaper | 1.10.1 | https://github.com/mysqljs/sql-escaper |
 | generate-function | 2.3.1 | https://github.com/mafintosh/generate-function |
@@ -81,9 +88,9 @@ carry the same licenses as their linux-x64 counterparts.
 | @azure/msal-node | 7.2.2 | https://github.com/AzureAD/microsoft-authentication-library-for-js |
 | @tediousjs/connection-string | 1.1.3 | https://github.com/tediousjs/connection-string |
 | @types/readable-stream | 4.0.25 | https://github.com/DefinitelyTyped/DefinitelyTyped |
-| @typespec/ts-http-runtime | 0.3.10 | https://github.com/Azure/azure-sdk-for-js |
+| @typespec/ts-http-runtime | 0.3.11 | https://github.com/Azure/azure-sdk-for-js |
 | abort-controller | 3.0.0 | https://github.com/mysticatea/abort-controller |
-| agent-base | 9.0.0 | https://github.com/TooTallNate/proxy-agents |
+| agent-base | 7.1.4 | https://github.com/TooTallNate/proxy-agents |
 | base64-js | 1.5.1 | https://github.com/beatgammit/base64-js |
 | bl | 6.1.6 | https://github.com/rvagg/bl |
 | buffer | 6.0.3 | https://github.com/feross/buffer |
@@ -95,8 +102,8 @@ carry the same licenses as their linux-x64 counterparts.
 | define-lazy-prop | 3.0.0 | https://github.com/sindresorhus/define-lazy-prop |
 | event-target-shim | 5.0.1 | https://github.com/mysticatea/event-target-shim |
 | events | 3.3.0 | https://github.com/Gozala/events |
-| http-proxy-agent | 9.1.0 | https://github.com/TooTallNate/proxy-agents |
-| https-proxy-agent | 9.1.0 | https://github.com/TooTallNate/proxy-agents |
+| http-proxy-agent | 7.0.2 | https://github.com/TooTallNate/proxy-agents |
+| https-proxy-agent | 7.0.6 | https://github.com/TooTallNate/proxy-agents |
 | is-docker | 3.0.0 | https://github.com/sindresorhus/is-docker |
 | is-in-ssh | 1.0.0 | https://github.com/sindresorhus/is-in-ssh |
 | is-inside-container | 1.0.0 | https://github.com/sindresorhus/is-inside-container |
@@ -113,12 +120,11 @@ carry the same licenses as their linux-x64 counterparts.
 | lodash.isstring | 4.0.1 | https://github.com/lodash/lodash |
 | lodash.once | 4.1.1 | https://github.com/lodash/lodash |
 | ms | 2.1.3 | https://github.com/vercel/ms |
-| mssql | 12.8.3 | https://github.com/tediousjs/node-mssql |
+| mssql | 12.8.4 | https://github.com/tediousjs/node-mssql |
 | native-duplexpair | 1.0.0 | https://github.com/tediousjs/native-duplexpair |
 | open | 11.0.4 | https://github.com/sindresorhus/open |
 | powershell-utils | 0.2.1 | https://github.com/sindresorhus/powershell-utils |
 | process | 0.11.10 | https://github.com/shtylman/node-process |
-| proxy-agent-negotiate | 1.1.0 | https://github.com/TooTallNate/proxy-agents |
 | readable-stream | 4.8.0 | https://github.com/nodejs/readable-stream |
 | run-applescript | 7.1.0 | https://github.com/sindresorhus/run-applescript |
 | safe-buffer | 5.2.1 | https://github.com/feross/safe-buffer |
@@ -134,7 +140,7 @@ carry the same licenses as their linux-x64 counterparts.
 | sharp | 0.35.6 | https://github.com/lovell/sharp (optional, image optimisation of Next.js; also draws `public/flags/sprite.png` at development time) |
 | @img/sharp-linux-x64 | 0.35.6 | https://github.com/lovell/sharp |
 | @img/sharp-linuxmusl-x64 | 0.35.6 | https://github.com/lovell/sharp |
-| @swc/helpers | 0.5.23 | https://github.com/swc-project/swc |
+| @swc/helpers | 0.5.24 | https://github.com/swc-project/swc |
 | detect-libc | 2.1.2 | https://github.com/lovell/detect-libc |
 | baseline-browser-mapping | 2.11.35 | https://github.com/web-platform-dx/baseline-browser-mapping |
 | long | 5.3.2 | https://github.com/dcodeIO/long.js |
@@ -163,7 +169,7 @@ carry the same licenses as their linux-x64 counterparts.
 
 | Package | Version | Project |
 |---------|---------|---------|
-| source-map-js | 1.2.4 | https://github.com/7rulnik/source-map-js |
+| source-map-js | 1.3.0 | https://github.com/7rulnik/source-map-js |
 | @js-joda/core | 6.3.2 | https://github.com/js-joda/js-joda |
 | buffer-equal-constant-time | 1.0.1 | git@github.com:goinstant/buffer-equal-constant-time |
 | ieee754 | 1.2.1 | https://github.com/feross/ieee754 |
@@ -222,7 +228,7 @@ the links above.
 
 The page `/api` renders the OpenAPI description of the public API with the
 self-hosted browser bundle of **Scalar API Reference**
-(`@scalar/api-reference` 1.86.0, devDependency, https://github.com/scalar/scalar,
+(`@scalar/api-reference` 1.86.2, devDependency, https://github.com/scalar/scalar,
 MIT). `npm run build` copies `dist/browser/standalone.js` to
 `public/vendor/scalar/standalone.js` together with Scalar's MIT license text
 (`public/vendor/scalar/LICENSE.txt`); nothing is loaded from Scalar's

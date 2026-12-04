@@ -266,66 +266,137 @@
  },
  {
   "name": "@next/env",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT"
  },
  {
+  "name": "@next/safe-image-optimization",
+  "version": "0.0.5",
+  "license": "MIT"
+ },
+ {
+  "name": "@next/safe-image-optimization-darwin-arm64",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-darwin-x64",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-freebsd-wasm",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-linux-arm64-gnu",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-linux-arm64-musl",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-linux-riscv64-gnu",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-linux-x64-gnu",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-linux-x64-musl",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-webcontainers-wasm",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-win32-arm64-msvc",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
+  "name": "@next/safe-image-optimization-win32-x64-msvc",
+  "version": "0.0.5",
+  "license": "MIT",
+  "platform": true
+ },
+ {
   "name": "@next/swc-darwin-arm64",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-darwin-x64",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-arm64-gnu",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-arm64-musl",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-x64-gnu",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-x64-musl",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-win32-arm64-msvc",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-win32-x64-msvc",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@scalar/api-reference",
-  "version": "1.86.0",
+  "version": "1.86.2",
   "license": "MIT",
   "note": "browser bundle of /api (public/vendor/scalar)"
  },
  {
   "name": "@swc/helpers",
-  "version": "0.5.23",
+  "version": "0.5.24",
   "license": "Apache-2.0"
  },
  {
@@ -345,7 +416,7 @@
  },
  {
   "name": "@typespec/ts-http-runtime",
-  "version": "0.3.10",
+  "version": "0.3.11",
   "license": "MIT"
  },
  {
@@ -361,7 +432,7 @@
  },
  {
   "name": "agent-base",
-  "version": "9.0.0",
+  "version": "7.1.4",
   "license": "MIT"
  },
  {
@@ -461,12 +532,12 @@
  },
  {
   "name": "http-proxy-agent",
-  "version": "9.1.0",
+  "version": "7.0.2",
   "license": "MIT"
  },
  {
   "name": "https-proxy-agent",
-  "version": "9.1.0",
+  "version": "7.0.6",
   "license": "MIT"
  },
  {
@@ -586,12 +657,12 @@
  },
  {
   "name": "mssql",
-  "version": "12.8.3",
+  "version": "12.8.4",
   "license": "MIT"
  },
  {
   "name": "mysql2",
-  "version": "3.26.0",
+  "version": "3.26.1",
   "license": "MIT"
  },
  {
@@ -606,7 +677,7 @@
  },
  {
   "name": "next",
-  "version": "16.4.6",
+  "version": "16.5.0",
   "license": "MIT"
  },
  {
@@ -695,11 +766,6 @@
   "license": "MIT"
  },
  {
-  "name": "proxy-agent-negotiate",
-  "version": "1.1.0",
-  "license": "MIT"
- },
- {
   "name": "react",
   "version": "19.3.1",
   "license": "MIT"
@@ -751,7 +817,7 @@
  },
  {
   "name": "source-map-js",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "license": "BSD-3-Clause"
  },
  {
