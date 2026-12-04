@@ -25,7 +25,10 @@ ENV NEXT_TELEMETRY_DISABLED=1 \
     BASE_PATH=/__gamewe_base__
 RUN npm run build
 
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f
+# Named so the build workflow can rebuild this stage without the cache
+# (no-cache-filters): otherwise apk upgrade below comes from the cache and
+# never takes in new Alpine fixes while the base digest stays the same.
+FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS runtime
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="gamewe-web" \
       org.opencontainers.image.description="gameWE statistics website and admin area" \

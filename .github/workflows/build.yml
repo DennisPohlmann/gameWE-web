@@ -95,6 +95,8 @@ jobs:
           load: true
           tags: gamewe-web:scan
           cache-from: type=gha
+          # runtime stage always fresh, so apk upgrade takes in new Alpine fixes
+          no-cache-filters: runtime
       - name: scan the image
         run: >-
           trivy image --scanners vuln --ignore-unfixed
@@ -256,6 +258,8 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           build-args: VERSION=${{ env.RELEASE || format('edge+{0}', github.sha) }}
           cache-from: type=gha
+          # runtime stage always fresh, so apk upgrade takes in new Alpine fixes
+          no-cache-filters: runtime
           cache-to: type=gha,mode=max
       - uses: ./.github/actions/setup-trivy
         if: env.RELEASE != ''

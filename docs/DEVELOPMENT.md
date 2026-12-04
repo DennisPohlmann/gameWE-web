@@ -99,7 +99,9 @@ GitHub Actions (`.github/workflows/build.yml`) builds and checks every push
 tests, build, Helm chart, tar.gz as a workflow artifact for 7 days, container
 image with Trivy scan). Only a push to `main` (and the weekly run) publishes
 the image `ghcr.io/dennispohlmann/gamewe-web` with the tag `edge`; nothing
-else is published without a release run.
+else is published without a release run. The image's runtime stage is always built
+without the build cache, so its `apk upgrade` takes in the newest Alpine
+fixes on every build, the weekly one included.
 
 ### Working with the collector
 
