@@ -14,7 +14,7 @@
 FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
 # Latest npm, without the "new version available" notice.
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false
-RUN npm install -g npm@12.2.2
+RUN npm install -g npm@12.2.3
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN npm ci
