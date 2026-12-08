@@ -11,7 +11,7 @@
 # can update it (a new digest behind the same tag is an Alpine or Node patch).
 # Alpine (musl): the app has no native modules; the banners use next/og
 # (WebAssembly) and the build picks the musl builds of SWC and sharp.
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS build
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS build
 # Latest npm, without the "new version available" notice.
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false
 RUN npm install -g npm@12.2.3
@@ -28,7 +28,7 @@ RUN npm run build
 # Named so the build workflow can rebuild this stage without the cache
 # (no-cache-filters): otherwise apk upgrade below comes from the cache and
 # never takes in new Alpine fixes while the base digest stays the same.
-FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS runtime
+FROM node:26-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS runtime
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="gamewe-web" \
       org.opencontainers.image.description="gameWE statistics website and admin area" \
