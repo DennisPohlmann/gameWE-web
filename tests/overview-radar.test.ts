@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { inflateSync } from "node:zlib";
-import { lzmaDecode, parseEntities } from "../scripts/overviews/bsp.ts";
+import { Bsp, lzmaDecode, parseEntities } from "../scripts/overviews/bsp.ts";
 import { SIZE, dilate, encodePng, erode, fillPolygon, nearestValid, npSum, percentile, pyFloat, pyRound, rint } from "../scripts/overviews/draw.ts";
 
 function polygon(xy: number[], w: number, h: number): string[] {
@@ -91,4 +91,21 @@ test("the PNG holds the pixels", () => {
   const at = png.indexOf("IDAT");
   const raw = inflateSync(png.subarray(at + 4, at + 4 + png.readUInt32BE(at - 4)));
   assert.equal(raw.length, (SIZE * 4 + 1) * SIZE);
+});
+
+test("BSP: overlapping LZMA lumps are refused before they are unpacked", () => {
+  // 64 lump entries on one LZMA header that claims 32 MiB: 2 GiB together.
+  const head = 8 + 16 * 64;
+  const raw = Buffer.alloc(head + 17);
+  raw.write("VBSP", 0, "latin1");
+  raw.writeInt32LE(20, 4);
+  for (let i = 0; i < 64; i++) {
+    raw.writeInt32LE(head, 8 + 16 * i);
+    raw.writeInt32LE(17, 12 + 16 * i);
+  }
+  raw.write("LZMA", head, "latin1");
+  raw.writeUInt32LE(32 * 1024 * 1024, head + 4);
+  const before = process.memoryUsage().arrayBuffers;
+  assert.throws(() => new Bsp(raw), /too large together/);
+  assert.ok(process.memoryUsage().arrayBuffers - before < 16 * 1024 * 1024);
 });

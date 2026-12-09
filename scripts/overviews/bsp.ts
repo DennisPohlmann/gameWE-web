@@ -174,6 +174,11 @@ export function lzmaDecode(src: Buffer, lc: number, lp: number, pb: number, size
 
 // More than any real lump, against a small one that claims to unpack to gigabytes.
 const MAX_LUMP = 512 * 1024 * 1024;
+// All LZMA lumps together: lump entries may overlap, so 64 of them could
+// otherwise point at one small lump and unpack it 64 times (as fastdl.ts MAX_MAP).
+const MAX_UNPACKED = 1024 * 1024 * 1024;
+
+const packedSize = (data: Buffer) => (data.length >= 4 && data.toString("latin1", 0, 4) === "LZMA" ? data.readUInt32LE(4) : 0);
 
 function unpackLump(data: Buffer): Buffer {
   if (data.length < 4 || data.toString("latin1", 0, 4) !== "LZMA") return data;
@@ -230,11 +235,15 @@ export class Bsp {
     if (raw.toString("latin1", 0, 4) !== "VBSP") throw new Error("not a Source BSP");
     this.version = raw.readInt32LE(4);
     if (![19, 20, 21].includes(this.version)) throw new Error(`BSP version ${this.version}`);
+    const packed: Buffer[] = [];
     for (let i = 0; i < 64; i++) {
       const ofs = raw.readInt32LE(8 + 16 * i);
       const ln = raw.readInt32LE(12 + 16 * i);
-      this.lumps.push(unpackLump(raw.subarray(ofs, ofs + ln)));
+      packed.push(raw.subarray(ofs, ofs + ln));
     }
+    // Checked before anything is unpacked.
+    if (packed.reduce((n, d) => n + packedSize(d), 0) > MAX_UNPACKED) throw new Error("LZMA lumps too large together");
+    for (const d of packed) this.lumps.push(unpackLump(d));
     const L = this.lumps;
     this.numFaces = records(L[7], 56);
     records(L[3], 12);
