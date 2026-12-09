@@ -29,10 +29,10 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 
 | Package | Version | Project |
 |---------|---------|---------|
-| next | 16.5.0 | https://github.com/vercel/next.js |
-| @next/env | 16.5.0 | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-gnu | 16.5.0 | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-musl | 16.5.0 | https://github.com/vercel/next.js |
+| next | 16.5.1 | https://github.com/vercel/next.js |
+| @next/env | 16.5.1 | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-gnu | 16.5.1 | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-musl | 16.5.1 | https://github.com/vercel/next.js |
 | @next/safe-image-optimization | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
 | @next/safe-image-optimization-linux-x64-gnu | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
 | @next/safe-image-optimization-linux-x64-musl | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
@@ -44,7 +44,7 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | styled-jsx | 5.1.6 | https://github.com/vercel/styled-jsx |
 | postcss | 8.5.23 | https://github.com/postcss/postcss |
 | nanoid | 3.3.20 | https://github.com/ai/nanoid |
-| mysql2 | 3.26.1 | https://github.com/sidorares/node-mysql2 |
+| mysql2 | 3.26.3 | https://github.com/sidorares/node-mysql2 |
 | aws-ssl-profiles | 1.1.2 | https://github.com/mysqljs/aws-ssl-profiles |
 | sql-escaper | 1.10.1 | https://github.com/mysqljs/sql-escaper |
 | generate-function | 2.3.1 | https://github.com/mafintosh/generate-function |
@@ -205,8 +205,8 @@ as `public/vendor/fonts/<name>-LICENSE.txt` (copied by `scripts/vendor.mjs`).
 
 | Package | Version | Project |
 |---------|---------|---------|
-| @fontsource/inter | 5.3.0 | https://github.com/rsms/inter (Inter, modern designs) |
-| @fontsource/noto-sans | 5.3.0 | https://github.com/notofonts/latin-greek-cyrillic (Noto Sans, classic designs) |
+| @fontsource/inter | 5.3.1 | https://github.com/rsms/inter (Inter, modern designs) |
+| @fontsource/noto-sans | 5.3.1 | https://github.com/notofonts/latin-greek-cyrillic (Noto Sans, classic designs) |
 
 ## Bundled inside Next.js
 
@@ -228,7 +228,7 @@ the links above.
 
 The page `/api` renders the OpenAPI description of the public API with the
 self-hosted browser bundle of **Scalar API Reference**
-(`@scalar/api-reference` 1.87.0, devDependency, https://github.com/scalar/scalar,
+(`@scalar/api-reference` 1.87.1, devDependency, https://github.com/scalar/scalar,
 MIT). `npm run build` copies `dist/browser/standalone.js` to
 `public/vendor/scalar/standalone.js` together with Scalar's MIT license text
 (`public/vendor/scalar/LICENSE.txt`); nothing is loaded from Scalar's
