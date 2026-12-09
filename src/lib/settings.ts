@@ -218,5 +218,6 @@ export async function fastdlRequestOf(game: string): Promise<{ base: string; hea
   ]);
   const v: Record<string, string> = { ...Object.fromEntries(rows.map((r) => [r.keyname, r.value ?? ""])), ...secrets };
   const level = (g?: string): Access => Object.fromEntries(FASTDL_ACCESS.map((f) => [f, v[accessKey(f, g)] ?? ""]));
-  return { base: fastdlOf(v[`${FASTDL_URL_PREFIX}${game}`], fastdlUrl), headers: fastdlHeaders(level(), level(game)) };
+  const base = fastdlOf(v[`${FASTDL_URL_PREFIX}${game}`], fastdlUrl);
+  return { base, headers: fastdlHeaders(level(), level(game), base !== fastdlUrl) };
 }

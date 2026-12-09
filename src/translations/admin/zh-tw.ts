@@ -827,7 +827,7 @@ const texts: Record<string, string> = {
   "From the console: gamewe game set {g} -block-vac=true|false": "在主控台中：gamewe game set {g} -block-vac=true|false",
   "Own FastDL address": "自訂 FastDL 位址",
   "The folder above maps/ (sv_downloadurl), for this ranking only. Empty: the global address applies. Public addresses only (FASTDL_ALLOW_PRIVATE=1 allows private ones), no redirects, at most 512 MB download and 1 GB unpacked.": "maps/ 的上層資料夾（sv_downloadurl），僅用於此排行榜。留空：使用全域位址。僅限公開位址（FASTDL_ALLOW_PRIVATE=1 允許私有位址），不跟隨重新導向，下載最多 512 MB，解壓縮後最多 1 GB。",
-  "What the download sends besides, for this ranking only. An empty field takes the value from Settings → Maps & events, which applies to all rankings. When this ranking sets a token or a user, only its own authentication applies; the token wins over the user. Over http:// token and password cross the network unencrypted.": "下載時額外傳送的內容，僅用於此排行榜。留空的欄位使用「設定 → 地圖與事件」中的值，該值適用於所有排行榜。當此排行榜設定了權杖或使用者時，只使用它自己的驗證；權杖優先於使用者。透過 http:// 時，權杖和密碼會以明文在網路上傳輸。",
+  "What the download sends besides, for this ranking only. An empty field takes the value from Settings → Maps & events, which applies to all rankings. When this ranking sets a token or a user, only its own authentication applies; the token wins over the user. A ranking with its own address never takes the global token, user, password or headers. Over http:// token and password cross the network unencrypted.": "下載時額外傳送的內容，僅用於此排行榜。留空的欄位使用「設定 → 地圖與事件」中的值，該值適用於所有排行榜。當此排行榜設定了權杖或使用者時，只使用它自己的驗證；權杖優先於使用者。透過 http:// 時，權杖和密碼會以明文在網路上傳輸。擁有自己位址的排行榜絕不會使用全域的權杖、使用者、密碼或請求標頭。",
   "User-Agent": "User-Agent",
   "Referer": "Referer",
   "Bearer token": "Bearer 權杖",

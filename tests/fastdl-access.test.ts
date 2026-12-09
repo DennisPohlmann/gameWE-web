@@ -23,6 +23,13 @@ test("the ranking's fields over the global ones, authentication as one", () => {
   assert.deepEqual(fastdlHeaders({}, {}), {});
 });
 
+test("a ranking with its own address never gets the global authentication or headers", () => {
+  const global = { agent: "A/1", referer: "hl2://x", token: "GLOBALSECRET", user: "dl", password: "pw", header: "X-Key: GLOBALHDR" };
+  assert.deepEqual(fastdlHeaders(global, {}, true), { "User-Agent": "A/1", Referer: "hl2://x" });
+  assert.equal(fastdlHeaders(global, { token: "own" }, true).Authorization, "Bearer own");
+  assert.equal(fastdlHeaders(global, { header: "X-Own: o" }, true)["X-Own"], "o");
+});
+
 test("only harmless values are stored", () => {
   assert.deepEqual(parseHeader("Cookie: a=1; b=2"), ["Cookie", "a=1; b=2"]);
   for (const bad of ["Host: evil.example.org", "authorization: Bearer x", "Transfer-Encoding: chunked", "NoColon", "Bad Name: x", "X-A: \u0007", "X-A:"]) assert.equal(parseHeader(bad), null, bad);

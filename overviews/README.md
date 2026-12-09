@@ -178,7 +178,9 @@ before there were rows is the first row. They apply to all rankings; a
 ranking sets any of them again on its **FastDL** card, and an empty field there
 takes the global value. The authentication goes as one: a ranking with its own
 token or user uses only its own, and a token wins over a user; a ranking's own
-headers replace the global ones as a whole. Token, password and the headers are
+headers replace the global ones as a whole. A ranking with its own address
+never takes the global token, user, password or headers, so they only ever go
+to the global FastDL. Token, password and the headers are
 stored in `hlstats_gamewe_secrets`, which the public database user cannot read, are
 never shown again or logged, and reach the download process only through its
 environment. Over `http://` they cross the network unencrypted: prefer

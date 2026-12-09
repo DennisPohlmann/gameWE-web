@@ -68,8 +68,11 @@ export function accessValueOk(f: AccessField, v: string): boolean {
 /** The request headers: the ranking's fields over the global ones. The
  *  authentication goes as one: the ranking's own token or user wins over
  *  anything global; a token is sent as Bearer (it wins over a user of the
- *  same level), a user with the password of the same level as Basic. */
-export function fastdlHeaders(global: Access, own: Access = {}): Record<string, string> {
+ *  same level), a user with the password of the same level as Basic.
+ *  A ranking with its own address (ownUrl) never takes the global
+ *  authentication or headers: they are meant for the global FastDL only. */
+export function fastdlHeaders(global: Access, own: Access = {}, ownUrl = false): Record<string, string> {
+  if (ownUrl) global = { agent: global.agent, referer: global.referer };
   const pick = (f: AccessField) => own[f] || global[f] || "";
   const out: Record<string, string> = {};
   const agent = pick("agent");

@@ -7,6 +7,7 @@ import { MAX_HEADERS, accessKey } from "@/lib/fastdl-access";
 import { noAutofill } from "@/lib/autofill";
 import type { Lang } from "@/lib/i18n";
 import { getSettings } from "@/lib/settings";
+import { fastdlOf } from "@/lib/overview-format";
 import { localized } from "@/lib/admin-i18n";
 import { FASTDL_T } from "@/lib/admin-texts";
 
@@ -22,8 +23,9 @@ export async function FastdlCard({ game, lang, status }: { game: string; lang: L
     getSettings(),
     adminQuery<{ keyname: string; value: string }>(`SELECT keyname, value FROM hlstats_Options WHERE keyname IN (?)`, [[accessKey("agent"), accessKey("referer"), accessKey("user")]]),
   ]);
-  // The global value as the placeholder: what an empty field takes.
-  const inherited = (f: "agent" | "referer" | "user") => globals.find((r) => r.keyname === accessKey(f))?.value ?? "";
+  // The global value as the placeholder: what an empty field takes. A ranking
+  // with its own address never takes the global user (lib/fastdl-access.ts).
+  const inherited = (f: "agent" | "referer" | "user") => (f === "user" && fastdlOf(url, fastdlUrl) !== fastdlUrl ? "" : globals.find((r) => r.keyname === accessKey(f))?.value ?? "");
   const badField = status?.startsWith("bad-") ? (status.slice(4) as Field) : null;
   const row = (f: Field, control: React.ReactNode) => (
     <div className="field" key={f}>

@@ -827,7 +827,7 @@ const texts: Record<string, string> = {
   "From the console: gamewe game set {g} -block-vac=true|false": "在控制台中：gamewe game set {g} -block-vac=true|false",
   "Own FastDL address": "自定义 FastDL 地址",
   "The folder above maps/ (sv_downloadurl), for this ranking only. Empty: the global address applies. Public addresses only (FASTDL_ALLOW_PRIVATE=1 allows private ones), no redirects, at most 512 MB download and 1 GB unpacked.": "maps/ 的上级文件夹（sv_downloadurl），仅用于此排行榜。留空：使用全局地址。仅限公网地址（FASTDL_ALLOW_PRIVATE=1 允许私有地址），不跟随重定向，下载最多 512 MB，解压后最多 1 GB。",
-  "What the download sends besides, for this ranking only. An empty field takes the value from Settings → Maps & events, which applies to all rankings. When this ranking sets a token or a user, only its own authentication applies; the token wins over the user. Over http:// token and password cross the network unencrypted.": "下载时额外发送的内容，仅用于此排行榜。留空的字段使用“设置 → 地图与事件”中的值，该值适用于所有排行榜。当此排行榜设置了令牌或用户时，只使用它自己的认证；令牌优先于用户。通过 http:// 时，令牌和密码以明文在网络中传输。",
+  "What the download sends besides, for this ranking only. An empty field takes the value from Settings → Maps & events, which applies to all rankings. When this ranking sets a token or a user, only its own authentication applies; the token wins over the user. A ranking with its own address never takes the global token, user, password or headers. Over http:// token and password cross the network unencrypted.": "下载时额外发送的内容，仅用于此排行榜。留空的字段使用“设置 → 地图与事件”中的值，该值适用于所有排行榜。当此排行榜设置了令牌或用户时，只使用它自己的认证；令牌优先于用户。通过 http:// 时，令牌和密码以明文在网络中传输。拥有自己地址的排行榜绝不会使用全局的令牌、用户、密码或请求头。",
   "User-Agent": "User-Agent",
   "Referer": "Referer",
   "Bearer token": "Bearer 令牌",
