@@ -8,6 +8,7 @@ import type { Dict } from "@/lib/i18n";
 import { currentAdmin } from "@/lib/auth";
 import { allowed } from "@/lib/admin-perms";
 import { getSettings } from "@/lib/settings";
+import { rankingShown } from "@/lib/ranking-access";
 
 export type HistoryTab = "events" | "awards" | "sessions" | "chat" | "ips";
 
@@ -34,7 +35,7 @@ export async function loadHistoryPlayer(game: string, raw: string, tab: HistoryT
   const id = Number.parseInt(raw, 10);
   if (!Number.isSafeInteger(id) || id <= 0) notFound();
   const p = await getPlayer(id);
-  if (!p || (await noProfile(p, true))) notFound();
+  if (!p || (await noProfile(p, true)) || !(await rankingShown(p.game))) notFound();
   if (tab === "chat" || tab === "ips") {
     const access = await historyAccess();
     if (!access[tab]) notFound();

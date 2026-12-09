@@ -1,4 +1,4 @@
-import { rankingGate } from "@/lib/ranking-access";
+import { rankingGate, rankingShown } from "@/lib/ranking-access";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { sortHeads } from "@/components/sort-head";
@@ -17,9 +17,11 @@ const topValues = {
 
 type Props = { params: Promise<{ game: string; id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
+// An action of a hidden ranking is a 404 like a missing one: no redirect, no metadata.
 async function load(raw: string) {
   const id = Number.parseInt(raw, 10);
-  return Number.isSafeInteger(id) && id > 0 ? getAction(id) : undefined;
+  const a = Number.isSafeInteger(id) && id > 0 ? await getAction(id) : undefined;
+  return a && (await rankingShown(a.game)) ? a : undefined;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

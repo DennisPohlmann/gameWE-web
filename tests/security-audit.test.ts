@@ -115,6 +115,10 @@ test("every ranking page checks the ranking, not only the layout", () => {
   for (const f of ["players/page.tsx", "weapons/page.tsx", "chat/page.tsx", "bans/page.tsx"]) assert.match(src(`src/app/(site)/[game]/${f}`), /await rankingGate\(\(await params\)\.game\)/, f);
   assert.match(src("src/app/(site)/[game]/servers/[id]/page.tsx"), /rankingShown\(s\.game\)/);
   assert.match(src("src/app/(site)/[game]/players/[id]/page.tsx"), /rankingShown\(p\.game\)/);
+  // A record of a hidden ranking is a 404 before any redirect or metadata names it.
+  assert.match(src("src/app/(site)/[game]/clans/[id]/page.tsx"), /return c && \(await rankingShown\(c\.game\)\) \? c : undefined;/);
+  assert.match(src("src/app/(site)/[game]/actions/[id]/page.tsx"), /return a && \(await rankingShown\(a\.game\)\) \? a : undefined;/);
+  assert.match(src("src/components/player-history.tsx"), /!\(await rankingShown\(p\.game\)\)\) notFound\(\);\n  if \(tab/);
 });
 
 test("a cut-off password hash signs nobody in, and unknown names cost the same", () => {

@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { rankingGate } from "@/lib/ranking-access";
+import { rankingGate, rankingShown } from "@/lib/ranking-access";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { ClanEvents } from "@/components/game-events";
@@ -24,10 +24,12 @@ import { sortRows, sortState } from "@/lib/table-sort";
 
 type Props = { params: Promise<{ game: string; id: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
-// Once per request: metadata and page both need it.
+// Once per request: metadata and page both need it. A clan of a hidden
+// ranking is a 404 like a missing one: no redirect, no metadata.
 const load = cache(async (raw: string) => {
   const id = Number.parseInt(raw, 10);
-  return Number.isSafeInteger(id) && id > 0 ? getClan(id) : undefined;
+  const c = Number.isSafeInteger(id) && id > 0 ? await getClan(id) : undefined;
+  return c && (await rankingShown(c.game)) ? c : undefined;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
