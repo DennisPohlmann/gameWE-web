@@ -44,7 +44,7 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | styled-jsx | 5.1.6 | https://github.com/vercel/styled-jsx |
 | postcss | 8.5.23 | https://github.com/postcss/postcss |
 | nanoid | 3.3.20 | https://github.com/ai/nanoid |
-| mysql2 | 3.26.3 | https://github.com/sidorares/node-mysql2 |
+| mysql2 | 3.26.5 | https://github.com/sidorares/node-mysql2 |
 | aws-ssl-profiles | 1.1.2 | https://github.com/mysqljs/aws-ssl-profiles |
 | sql-escaper | 1.10.1 | https://github.com/mysqljs/sql-escaper |
 | generate-function | 2.3.1 | https://github.com/mafintosh/generate-function |
