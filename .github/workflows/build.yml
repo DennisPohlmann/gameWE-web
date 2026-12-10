@@ -71,7 +71,7 @@ jobs:
       - name: helm chart
         run: |
           helm lint charts/gamewe-web --strict
-          helm template gamewe charts/gamewe-web --set secretEnv.ADMIN_SECRET=x --set ingress.enabled=true --set persistence.enabled=true > /dev/null
+          helm template gamewe charts/gamewe-web --set secretEnv.ADMIN_SECRET=x --set ingress.enabled=true --set httpRoute.enabled=true --set persistence.enabled=true > /dev/null
           helm package charts/gamewe-web --destination "$RUNNER_TEMP/chart"
 
   # Builds the image without pushing it and scans it: HIGH or CRITICAL

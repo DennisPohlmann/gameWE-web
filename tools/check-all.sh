@@ -22,7 +22,7 @@ if ! command -v helm >/dev/null; then
   exit 1
 fi
 helm lint charts/gamewe-web --strict
-helm template gamewe charts/gamewe-web --set secretEnv.ADMIN_SECRET=x --set ingress.enabled=true --set persistence.enabled=true > /dev/null
+helm template gamewe charts/gamewe-web --set secretEnv.ADMIN_SECRET=x --set ingress.enabled=true --set httpRoute.enabled=true --set persistence.enabled=true > /dev/null
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 helm package charts/gamewe-web --destination "$tmp" > /dev/null
 printf '\ncheck-all: ok\n'

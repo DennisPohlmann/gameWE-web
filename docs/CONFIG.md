@@ -334,7 +334,7 @@ the host shown in banners. The proxy must set `X-Forwarded-Host` itself, as in
 the nginx example, so that a client's value does not pass through it. If the proxy runs on another host or in
 another container, set `TRUSTED_PROXIES` to its address or network, or all
 clients count as one and share one limit. The chart sets the private networks
-for its ingress (`env` in `values.yaml`).
+for its ingress or Gateway API route (`env` in `values.yaml`).
 
 ## Access log
 

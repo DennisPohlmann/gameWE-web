@@ -18,7 +18,7 @@ env:
   DB_USER: gamewe_web
   # DB_ADMIN_USER: gamewe_web_admin
   TZ: Europe/Berlin # the same zone as the collector
-  # Whose X-Forwarded-For counts: the ingress, over the cluster network.
+  # Whose X-Forwarded-For counts: the ingress or gateway, over the cluster network.
   TRUSTED_PROXIES: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
   # BASE_PATH: /new   # sub path behind the ingress
   # DB_TABLE_PREFIX: hlstats
@@ -54,6 +54,23 @@ ingress:
   tls: []
   #  - secretName: stats-example-org-tls
   #    hosts: [stats.example.org]
+
+# Instead of the ingress: an HTTPRoute of the Gateway API
+# (gateway.networking.k8s.io/v1) on a Gateway you run. TLS is the Gateway's
+# listener's business.
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs:
+    - name: gateway
+      # namespace: gateway-system
+      # sectionName: https
+  hostnames:
+    - stats.example.org
+  matches:
+    - path:
+        type: PathPrefix
+        value: /
 
 # Own design templates, map overviews and banner map pictures:
 # /var/lib/gamewe/web/templates, /var/lib/gamewe/web/overviews and

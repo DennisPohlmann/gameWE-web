@@ -49,3 +49,12 @@ test("the chart runs with a read-only root file system, BASE_PATH set by the ini
   assert.match(dep, /mountPath: \/app\/\.next\n\s+subPath: \.next/);
   assert.match(dep, /mountPath: \/tmp/);
 });
+
+test("the chart can route through the Gateway API instead of the ingress", () => {
+  const values = readFileSync("charts/gamewe-web/values.yaml", "utf8");
+  assert.match(values, /^httpRoute:\n  enabled: false/m);
+  const route = readFileSync("charts/gamewe-web/templates/httproute.yaml", "utf8");
+  assert.match(route, /apiVersion: gateway\.networking\.k8s\.io\/v1\nkind: HTTPRoute/);
+  assert.match(route, /port: \{\{ \.Values\.service\.port \}\}/);
+  assert.match(readFileSync(".github/workflows/build.yml", "utf8"), /--set httpRoute\.enabled=true/);
+});

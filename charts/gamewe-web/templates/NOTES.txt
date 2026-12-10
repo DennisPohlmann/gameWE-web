@@ -11,6 +11,8 @@ First admin user (prints its password once):
 
 {{- if .Values.ingress.enabled }}
 Site: http{{ if .Values.ingress.tls }}s{{ end }}://{{ (index .Values.ingress.hosts 0).host }}{{ .Values.env.BASE_PATH | default "" }}
+{{- else if and .Values.httpRoute.enabled .Values.httpRoute.hostnames }}
+Site: {{ index .Values.httpRoute.hostnames 0 }}{{ .Values.env.BASE_PATH | default "" }} (HTTPRoute on the Gateway {{ (index .Values.httpRoute.parentRefs 0).name }})
 {{- else }}
 Site: kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "gamewe-web.fullname" . }} 3000:{{ .Values.service.port }}
       then http://127.0.0.1:3000{{ .Values.env.BASE_PATH | default "" }}

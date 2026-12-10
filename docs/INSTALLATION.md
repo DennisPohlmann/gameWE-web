@@ -407,6 +407,14 @@ secrets) or into the Secret (`DB_PASSWORD`, `DB_ADMIN_PASSWORD`,
 `ADMIN_SECRET`); `secretEnv` in the values creates the Secret instead, for
 tests. `persistence.enabled` mounts a volume at `/var/lib/gamewe/web` for
 own templates and map pictures ([section 5](#5-own-templates-and-map-pictures)).
+Instead of the ingress, `httpRoute.enabled` creates an `HTTPRoute` of the
+Gateway API (`gateway.networking.k8s.io/v1`, its CRDs and a Gateway must be
+in the cluster): `httpRoute.parentRefs` names the Gateway (and its namespace
+or `sectionName`), `httpRoute.hostnames` the host names, `httpRoute.matches`
+the paths (default `PathPrefix /`); TLS is set on the Gateway's listener,
+e.g. `--set httpRoute.enabled=true --set 'httpRoute.parentRefs[0].name=<gateway>'
+--set 'httpRoute.parentRefs[0].namespace=<its namespace>' --set
+'httpRoute.hostnames[0]=stats.example.org'`.
 Readiness and liveness use `/healthz` below `BASE_PATH`. The root file
 system is read-only: the init container `base-path` copies `server.js` and
 `.next` into an `emptyDir` and writes `BASE_PATH` into them, which the web
