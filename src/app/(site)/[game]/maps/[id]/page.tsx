@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { rankingGate } from "@/lib/ranking-access";
+import { rankingGate, rankingShown } from "@/lib/ranking-access";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,13 +32,14 @@ type Props = {
 
 // Once per request: metadata and page both need it. The address names the
 // map (/css/maps/de_dust2); old ones with its number (/css/maps/17) are
-// moved to the name before (src/proxy.ts).
+// moved to the name before (src/proxy.ts). A map of a hidden ranking is a
+// 404 like a missing one: no metadata names it.
 const load = cache(async (game: string, raw: string) => {
   let name = raw;
   try {
     name = decodeURIComponent(raw);
   } catch {}
-  return getMapByName(game, name);
+  return (await rankingShown(game)) ? getMapByName(game, name) : undefined;
 });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

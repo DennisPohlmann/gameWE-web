@@ -1,4 +1,4 @@
-import { rankingGate } from "@/lib/ranking-access";
+import { rankingGate, rankingShown } from "@/lib/ranking-access";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { sortHeads } from "@/components/sort-head";
@@ -21,9 +21,10 @@ const topValues = {
 
 type Props = { params: Promise<{ game: string; code: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
+// A weapon of a hidden ranking is a 404 like a missing one: no metadata names it.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { game, code } = await params;
-  const w = await getWeapon(game, decodeURIComponent(code));
+  const w = (await rankingShown(game)) ? await getWeapon(game, decodeURIComponent(code)) : undefined;
   if (!w) return {};
   return { title: `${(await getDict()).t.weapons}: ${w.name}` };
 }

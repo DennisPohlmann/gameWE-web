@@ -119,6 +119,8 @@ test("every ranking page checks the ranking, not only the layout", () => {
   assert.match(src("src/app/(site)/[game]/clans/[id]/page.tsx"), /return c && \(await rankingShown\(c\.game\)\) \? c : undefined;/);
   assert.match(src("src/app/(site)/[game]/actions/[id]/page.tsx"), /return a && \(await rankingShown\(a\.game\)\) \? a : undefined;/);
   assert.match(src("src/components/player-history.tsx"), /!\(await rankingShown\(p\.game\)\)\) notFound\(\);\n  if \(tab/);
+  assert.match(src("src/app/(site)/[game]/maps/[id]/page.tsx"), /return \(await rankingShown\(game\)\) \? getMapByName\(game, name\) : undefined;/);
+  assert.match(src("src/app/(site)/[game]/weapons/[code]/page.tsx"), /const w = \(await rankingShown\(game\)\) \? await getWeapon\(/);
 });
 
 test("a cut-off password hash signs nobody in, and unknown names cost the same", () => {
