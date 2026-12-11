@@ -190,7 +190,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           {/* The full credits are on /licenses; the GeoIP licenses ask for a
               link on every page that shows their data, so it stays here, short. */}
           <p className="small">
-            {t.poweredBy} · <Link prefetch={false} href="/privacy">{t.privacy.title}</Link> ·{" "}
+            <a href="https://github.com/DennisPohlmann/gameWE-web" target="_blank" rel="noopener noreferrer">
+              {t.poweredBy}
+            </a>{" "}
+            · <Link prefetch={false} href="/privacy">{t.privacy.title}</Link> ·{" "}
             <a href={PRIVACY_HREF} data-consent-open="">
               {t.consent.footerLink}
             </a>{" "}
