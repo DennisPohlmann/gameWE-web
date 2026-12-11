@@ -44,7 +44,7 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | styled-jsx | 5.1.6 | https://github.com/vercel/styled-jsx |
 | postcss | 8.5.23 | https://github.com/postcss/postcss |
 | nanoid | 3.3.20 | https://github.com/ai/nanoid |
-| mysql2 | 3.26.5 | https://github.com/sidorares/node-mysql2 |
+| mysql2 | 3.26.6 | https://github.com/sidorares/node-mysql2 |
 | aws-ssl-profiles | 1.1.2 | https://github.com/mysqljs/aws-ssl-profiles |
 | sql-escaper | 1.10.1 | https://github.com/mysqljs/sql-escaper |
 | generate-function | 2.3.1 | https://github.com/mafintosh/generate-function |
@@ -67,7 +67,7 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | uqr | 0.1.3 | https://github.com/unjs/uqr |
 | @emnapi/runtime | 1.11.3 | https://github.com/toyobayashi/emnapi |
 | @img/colour | 1.1.0 | https://github.com/lovell/colour |
-| @types/node | 26.6.11 | https://github.com/DefinitelyTyped/DefinitelyTyped (type definitions only, peer dependency) |
+| @types/node | 26.6.12 | https://github.com/DefinitelyTyped/DefinitelyTyped (type definitions only, peer dependency) |
 | undici-types | 8.9.0 | https://github.com/nodejs/undici (type definitions only) |
 | @azure-rest/core-client | 2.9.0 | https://github.com/Azure/azure-sdk-for-js |
 | @azure/abort-controller | 2.2.0 | https://github.com/Azure/azure-sdk-for-js |
@@ -228,7 +228,7 @@ the links above.
 
 The page `/api` renders the OpenAPI description of the public API with the
 self-hosted browser bundle of **Scalar API Reference**
-(`@scalar/api-reference` 1.87.1, devDependency, https://github.com/scalar/scalar,
+(`@scalar/api-reference` 1.88.0, devDependency, https://github.com/scalar/scalar,
 MIT). `npm run build` copies `dist/browser/standalone.js` to
 `public/vendor/scalar/standalone.js` together with Scalar's MIT license text
 (`public/vendor/scalar/LICENSE.txt`); nothing is loaded from Scalar's

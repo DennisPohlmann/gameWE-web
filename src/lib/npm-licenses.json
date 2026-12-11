@@ -390,7 +390,7 @@
  },
  {
   "name": "@scalar/api-reference",
-  "version": "1.87.1",
+  "version": "1.88.0",
   "license": "MIT",
   "note": "browser bundle of /api (public/vendor/scalar)"
  },
@@ -406,7 +406,7 @@
  },
  {
   "name": "@types/node",
-  "version": "26.6.11",
+  "version": "26.6.12",
   "license": "MIT"
  },
  {
@@ -662,7 +662,7 @@
  },
  {
   "name": "mysql2",
-  "version": "3.26.5",
+  "version": "3.26.6",
   "license": "MIT"
  },
  {
