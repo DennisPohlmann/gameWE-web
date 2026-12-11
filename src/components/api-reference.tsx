@@ -42,6 +42,8 @@ const css = `
 // copied there by scripts/vendor.mjs) from the OpenAPI document `spec`.
 // Nothing is loaded from Scalar's servers: no fonts, no telemetry, no
 // request proxy, no hosted API client, no AI agent and no MCP link.
+// Kept on purpose: Scalar's "Open in" menu (ChatGPT, Claude, ...) on public
+// hosts; plain links with the openapi.json URL, nothing is sent until clicked.
 export function ApiReference({ script, spec }: { script: string; spec: string }) {
   const el = useRef<HTMLDivElement>(null);
   useEffect(() => {
