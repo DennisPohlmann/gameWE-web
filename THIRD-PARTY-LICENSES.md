@@ -205,7 +205,7 @@ as `public/vendor/fonts/<name>-LICENSE.txt` (copied by `scripts/vendor.mjs`).
 
 | Package | Version | Project |
 |---------|---------|---------|
-| @fontsource/inter | 5.3.1 | https://github.com/rsms/inter (Inter, modern designs) |
+| @fontsource/inter | 5.3.2 | https://github.com/rsms/inter (Inter, modern designs) |
 | @fontsource/noto-sans | 5.3.1 | https://github.com/notofonts/latin-greek-cyrillic (Noto Sans, classic designs) |
 
 ## Bundled inside Next.js

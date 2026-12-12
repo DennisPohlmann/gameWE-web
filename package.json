@@ -19,7 +19,7 @@
     "map-thumbs": "tsc -p tsconfig.radar.json && node scripts/overviews/build/thumbs.js"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
     "@fontsource/noto-sans": "^5.3.1",
     "leaflet": "^1.9.4",
     "mssql": "^12.8.4",
