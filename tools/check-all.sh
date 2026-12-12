@@ -16,7 +16,7 @@ fi
 # node_modules installed on another libc (e.g. in an Alpine container) lacks
 # this host's native SWC; next falls back to wasm SWC, which leaves
 # next.config.ts as ESM and the build fails with ERR_MODULE_NOT_FOUND.
-if ! node -e 'require("next/dist/build/swc").loadBindings().then((b) => process.exit(b.isWasm ? 1 : 0))' 2>/dev/null; then
+if ! node -e 'require("next/dist/build/swc").loadBindings().then((b) => process.exit(b.isWasm ? 1 : 0))'; then
   echo "check-all: node_modules has no native SWC for this platform (installed in another OS/libc?), run npm ci here" >&2
   exit 1
 fi
