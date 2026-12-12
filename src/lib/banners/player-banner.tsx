@@ -181,7 +181,7 @@ function Host({ d, gap = 8 }: { d: Data; gap?: number }) {
   return <span style={{ display: "flex", flexShrink: 0, marginLeft: gap, whiteSpace: "nowrap" }}>{d.host}</span>;
 }
 
-// A: "Klar" – Inter, side panel with insignia, stat cells with labels.
+// A: "Klar" – Inter, side panel with insignia (no rank name) and progress, stat cells with labels.
 function drawA(d: Data) {
   const { th, t } = d;
   const cell = (value: string, label: string, color = th.text) => (
@@ -194,10 +194,9 @@ function drawA(d: Data) {
     <div style={{ width: "100%", height: "100%", display: "flex", border: `1px solid ${th.frame}`, borderTop: th.stripe ? `3px solid ${th.stripe}` : `1px solid ${th.frame}`, position: "relative", fontFamily: "Inter" }}>
       <Stripe th={th} />
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", width: 80, padding: "0 7px", background: th.side, borderRight: `1px solid ${th.border}` }}>
-        {d.rank ? <RankBadge name={d.rank.name} size={46} plain /> : <div style={{ display: "flex", width: 46, height: 46 }} />}
-        <div style={{ display: "flex", fontSize: 8, color: th.sideText, marginTop: 2, maxWidth: 66, overflow: "hidden", whiteSpace: "nowrap", justifyContent: "center" }}>{d.rank?.title ?? ""}</div>
+        {d.rank ? <RankBadge name={d.rank.name} size={56} plain /> : <div style={{ display: "flex", width: 56, height: 56 }} />}
         {d.rank ? (
-          <div style={{ display: "flex", alignItems: "center", marginTop: 3 }}>
+          <div style={{ display: "flex", alignItems: "center", marginTop: 5 }}>
             <Meter v={d.rank.progress} w={44} fill={th.accent} d={d} />
             <span style={{ fontSize: 8, color: th.sideText, marginLeft: 4 }}>{pct(d.rank.progress)}</span>
           </div>
