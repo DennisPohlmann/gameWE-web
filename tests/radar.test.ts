@@ -165,6 +165,18 @@ test("no activity in the last 14 days: the average alone", () => {
   }
 });
 
+test("a game that logs assists keeps the axis without activity, greyed", () => {
+  // CS:GO, CS2, TF2 (games.ts): nobody played in the last 14 days.
+  const none = Object.fromEntries(RADAR_KEYS.map((k) => [k, null])) as PlayerRatios;
+  const empty = Object.fromEntries(RADAR_KEYS.map((k) => [k, { num: 0, den: 0 }])) as RadarAverage["ratios"];
+  const pts = radarPoints(none, { players: 0, ratios: empty, assists: true });
+  assert.deepEqual(pts.map((p) => p.key), [...RADAR_KEYS]);
+  assert.equal(at(pts, "assists").noData, true);
+  assert.equal(at(pts, "assists").r, null);
+  // Without the flag (CS:S) the diamond stays.
+  assert.deepEqual(radarPoints(none, { players: 0, ratios: empty }).map((p) => p.key), ["kpd", "kpm", "survived", "wins"]);
+});
+
 test("a real zero stays when the game records the stat", () => {
   const r = full();
   r.wins = { num: 0, den: 20 };

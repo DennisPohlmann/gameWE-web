@@ -18,8 +18,9 @@
 // play time, no activity in the last 14 days; or the game records nothing
 // for it: servers without win triggers count no wins) stays, marked noData,
 // greyed at the centre. Assists are the only optional axis, placed between
-// kills per minute and survived: drawn only when the game records them (an
-// active player or the player has a non-zero value; CS:S logs none).
+// kills per minute and survived: drawn only when the game records them (its
+// kind logs assists, games.ts, or an active player or the player has a
+// non-zero value; CS:S logs none).
 
 export const RADAR_KEYS = ["kpd", "kpm", "assists", "survived", "wins"] as const;
 export type RadarKey = (typeof RADAR_KEYS)[number];
@@ -47,8 +48,9 @@ export type Ratio = { num: number; den: number };
 // The player's last 14 days; null: no activity at all.
 export type PlayerRatios = Record<RadarKey, Ratio | null>;
 // All active players of the game over the same days: how many, and the
-// summed numerators and denominators per axis.
-export type RadarAverage = { players: number; ratios: Record<RadarKey, Ratio> };
+// summed numerators and denominators per axis; assists: the game logs kill
+// assists (games.ts), so the axis stays even when nobody has one yet.
+export type RadarAverage = { players: number; ratios: Record<RadarKey, Ratio>; assists?: boolean };
 
 // A ratio that can be drawn: the denominator must be positive. K/D counts
 // a player without deaths as one death (kpd() in format.ts).
@@ -86,7 +88,7 @@ export function radarPoints(ratios: PlayerRatios, average: RadarAverage | null):
     // No active player with a single non-zero value: the game does not record
     // this (unless the player has one: then it does).
     if (!avg && !value) {
-      if (key === "assists") continue;
+      if (key === "assists" && !average?.assists) continue;
       // Without any average K/D and kills per minute stay at zero; the
       // round axes have no data.
       const unrecorded = avg !== null || (key !== "kpd" && key !== "kpm");

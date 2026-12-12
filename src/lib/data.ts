@@ -993,17 +993,21 @@ export function getRadarAverage(game: string): Promise<RadarAverage> {
 
 async function loadRadarAverage(game: string): Promise<RadarAverage> {
   const cols = RADAR_KEYS.flatMap((k) => [`SUM(h.${RADAR_SQL[k].num}) AS ${k}_num`, `SUM(h.${RADAR_SQL[k].den}) AS ${k}_den`]);
-  const r = await queryOne<Record<string, number | string | null>>(
-    `SELECT COUNT(DISTINCT h.playerId) AS players, ${cols.join(", ")}
-     FROM hlstats_Players_History h
-     JOIN hlstats_Players p ON p.playerId = h.playerId AND p.hideranking = 0
-     WHERE h.game = ? AND ${sinceDays("h.eventTime")}`,
-    [game, 13],
-  );
+  const [r, g] = await Promise.all([
+    queryOne<Record<string, number | string | null>>(
+      `SELECT COUNT(DISTINCT h.playerId) AS players, ${cols.join(", ")}
+       FROM hlstats_Players_History h
+       JOIN hlstats_Players p ON p.playerId = h.playerId AND p.hideranking = 0
+       WHERE h.game = ? AND ${sinceDays("h.eventTime")}`,
+      [game, 13],
+    ),
+    getGame(game, true),
+  ]);
   const num = (v: number | string | null | undefined) => Number(v ?? 0);
   return {
     players: num(r?.players),
     ratios: Object.fromEntries(RADAR_KEYS.map((k) => [k, { num: num(r?.[`${k}_num`]), den: num(r?.[`${k}_den`]) }])) as RadarAverage["ratios"],
+    assists: !!gameKind(g?.realgame)?.assists,
   };
 }
 

@@ -7,18 +7,21 @@
 // noShots: the logs have no shots (Counter-Strike 2 has no weaponstats
 // plugin), so shots, hits and accuracy are left out; damage and the hit zones
 // come from the attacked lines.
+// assists: the game logs kill assists (collector docs/GAMES.md: CS:GO and
+// CS2 "assisted killing", TF2 "kill assist"), so the profile radar keeps
+// its assists axis without activity in the last 14 days.
 // retired: no longer supported (the game is dead, collector docs/GAMES.md):
 // not offered for a ranking, no icon; an existing ranking of it keeps its
 // name, tag and base game (its servers stay apart from other games).
-export type GameKind = { name: string; short: string; engine: "goldsrc" | "source" | "source2"; limited?: boolean; noShots?: boolean; retired?: boolean };
+export type GameKind = { name: string; short: string; engine: "goldsrc" | "source" | "source2"; limited?: boolean; noShots?: boolean; assists?: boolean; retired?: boolean };
 
 export const GAME_KINDS: Record<string, GameKind> = {
   css: { name: "Counter-Strike: Source", short: "CS:S", engine: "source" },
-  csgo: { name: "Counter-Strike: Global Offensive", short: "CS:GO", engine: "source" },
-  cs2: { name: "Counter-Strike 2", short: "CS2", engine: "source2", noShots: true },
+  csgo: { name: "Counter-Strike: Global Offensive", short: "CS:GO", engine: "source", assists: true },
+  cs2: { name: "Counter-Strike 2", short: "CS2", engine: "source2", noShots: true, assists: true },
   cstrike: { name: "Counter-Strike 1.6", short: "CS 1.6", engine: "goldsrc" },
   czero: { name: "Counter-Strike: Condition Zero", short: "CS:CZ", engine: "goldsrc" },
-  tf: { name: "Team Fortress 2", short: "TF2", engine: "source" },
+  tf: { name: "Team Fortress 2", short: "TF2", engine: "source", assists: true },
   tfc: { name: "Team Fortress Classic", short: "TFC", engine: "goldsrc", retired: true },
   hl2mp: { name: "Half-Life 2 Deathmatch", short: "HL2DM", engine: "source" },
   valve: { name: "Half-Life Deathmatch", short: "HLDM", engine: "goldsrc" },
