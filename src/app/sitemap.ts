@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { mapHref } from "@/components/map-link";
 import { getGames, getMaps, getServers, getSitemapPlayers, unlinkedBots } from "@/lib/data";
 import { hallOfFameShown } from "@/lib/hall-of-fame";
+import { siteHref } from "@/lib/canonical";
 import { getSettings } from "@/lib/settings";
 import { statsOrigin } from "@/lib/site-url";
 
@@ -14,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [s, origin, games] = await Promise.all([getSettings(), statsOrigin(), getGames(true).catch(() => [])]);
   if (!s.seoIndex) return [];
   const out: MetadataRoute.Sitemap = [
-    { url: `${origin}/`, changeFrequency: "hourly", priority: 1 },
+    { url: siteHref(origin, "/"), changeFrequency: "hourly", priority: 1 },
     { url: `${origin}/search`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${origin}/help`, changeFrequency: "monthly", priority: 0.5 },
   ];

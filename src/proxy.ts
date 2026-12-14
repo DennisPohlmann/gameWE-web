@@ -34,5 +34,6 @@ export function proxy(req: NextRequest) {
   return NextResponse.next({ request: { headers } });
 }
 
-// Not for Next's own files, the API and the health routes.
-export const config = { matcher: ["/((?!_next/|api/|-/).*)"] };
+// Not for Next's own files, the API and the health routes. "/" on its own:
+// under a sub path the pattern misses the start page (/stats).
+export const config = { matcher: ["/", "/((?!_next/|api/|-/).*)"] };

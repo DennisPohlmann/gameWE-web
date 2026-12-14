@@ -10,7 +10,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const base = new URL(`${origin}/`).pathname.replace(/\/$/, "");
   if (!s.seoIndex) return { rules: { userAgent: "*", disallow: "/" } };
   return {
-    rules: { userAgent: "*", allow: `${base}/`, disallow: ["/admin", "/lang/", "/api/", "/avatar/"].map((p) => base + p) },
+    rules: { userAgent: "*", allow: base || "/", disallow: ["/admin", "/lang/", "/api/", "/avatar/"].map((p) => base + p) },
     sitemap: `${origin}/sitemap.xml`,
   };
 }

@@ -21,3 +21,10 @@ export function canonicalPath(raw: string | null | undefined): string | null {
   }
   return u.pathname + (out.size ? `?${out}` : "");
 }
+
+// origin (with its sub path, if any) + a path of the site. Under a sub path
+// the start page is /stats, not /stats/: Next.js redirects that one.
+export function siteHref(origin: string, path: string): string {
+  const sub = /^https?:\/\/[^/]+\/./.test(origin);
+  return sub && (path === "/" || path.startsWith("/?")) ? origin + path.slice(1) : origin + path;
+}

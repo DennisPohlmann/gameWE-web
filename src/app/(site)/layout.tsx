@@ -7,7 +7,7 @@ import { headerTabs } from "@/lib/header-links";
 import { getDict } from "@/lib/i18n";
 import { localeOf } from "@/lib/format";
 import { statsOrigin } from "@/lib/site-url";
-import { canonicalPath, PATH_HEADER } from "@/lib/canonical";
+import { canonicalPath, PATH_HEADER, siteHref } from "@/lib/canonical";
 import { LangMenu } from "@/components/lang-menu";
 import { langDir } from "@/translations/languages";
 import { ShareMenu } from "@/components/share-menu";
@@ -67,7 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: s.seoIndex ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: { type: "website", siteName: s.siteName, description, images, locale: localeOf(lang).replace("-", "_") },
     twitter: { card: image ? "summary_large_image" : "summary", site: s.seoTwitter || undefined, description, images },
-    alternates: canonical ? { canonical: `${origin}${canonical}` } : undefined,
+    alternates: canonical ? { canonical: siteHref(origin, canonical) } : undefined,
   };
 }
 
