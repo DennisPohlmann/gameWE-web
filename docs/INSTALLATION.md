@@ -514,7 +514,7 @@ Update together with the collector 1.7: stop both, update the collector first
   bridged container), set it first, or all clients share one login brake and API
   limit and the admin cookie loses `Secure`
   ([CONFIG.md](CONFIG.md#client-address-and-proxies)).
-- **nginx:** add `proxy_set_header X-Forwarded-Host $host;` ([section 6](#6-reverse-proxy)).
+- **nginx:** add `proxy_set_header X-Forwarded-Host $http_host;` ([section 6](#6-reverse-proxy)).
 - **API switch:** now under Admin → Settings → API. An old `API_ENABLED=off` keeps
   the API off until that page is saved.
 - **Sign-ins:** a sign-out ends all sessions of the account; a new password or
@@ -661,8 +661,11 @@ server {
         # follow. Pass them on as they arrive instead of collecting the
         # whole page first.
         proxy_buffering off;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-Host $host;
+        # $http_host keeps a port (https://example.org:8443): with $host it
+        # is lost, and every admin form (sign-in too) fails with "Invalid
+        # Server Actions request".
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Forwarded-Host $http_host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
     }
@@ -683,8 +686,8 @@ location /stats {
     proxy_pass http://127.0.0.1:3000;
     proxy_http_version 1.1;
     proxy_buffering off;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Host $http_host;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
 }
@@ -692,6 +695,8 @@ location /stats {
 
 All links, the admin cookie and the health endpoints then live under
 `/stats`.
+Search engines read `robots.txt` only at the root of the domain: point it at
+the sitemap ([CONFIG.md](CONFIG.md#search-engines-and-sharing)).
 
 ## 7. Check it
 
