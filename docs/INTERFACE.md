@@ -23,6 +23,11 @@ With the API turned off in Admin → Settings → API, the whole API (public and
 documentation) answers `404` `{"error":"api_disabled"}`, see
 [CONFIG.md](CONFIG.md#turning-the-api-off).
 
+By default the public API needs an API token with the scope read
+(`Authorization: Bearer gwe_...`, otherwise `401`); an admin can open it to
+everyone, see [CONFIG.md](CONFIG.md#public-api-without-a-token). The
+documentation (`/api`, `/api/openapi.json`) is always readable.
+
 Read-only JSON under `/api/v1`, with `Access-Control-Allow-Origin: *`. Each
 IP address may make 120 requests a minute (then `429` with `Retry-After`);
 answers may be cached for 30 seconds. It shows only what the website shows

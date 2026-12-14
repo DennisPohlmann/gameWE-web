@@ -1,7 +1,7 @@
 // The API switch (src/lib/api-switch.ts, Admin -> Settings -> API). Run with `npm test`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { API_DISABLED, MCP_DISABLED, apiDisabledResponse, apiSwitch, mcpSwitch } from "../src/lib/api-switch.ts";
+import { API_DISABLED, MCP_DISABLED, apiDisabledResponse, apiOpenSwitch, apiSwitch, mcpSwitch } from "../src/lib/api-switch.ts";
 import { allSettings, settingGroups } from "../src/lib/admin-settings.ts";
 import { envBacked, envFormValues, valueSource } from "../src/lib/config.ts";
 
@@ -67,10 +67,21 @@ test("every API route goes through a guarded helper", async () => {
   walk("src/app/api");
   assert.ok(routes.length > 10);
   for (const r of routes) assert.match(readFileSync(r, "utf8"), /\b(api|apiImage|adminApi)\(/, r);
-  for (const [file, fn] of [["src/lib/api.ts", "api"], ["src/lib/api.ts", "apiImage"], ["src/lib/admin-api.ts", "adminApi"]]) {
+  for (const [file, fn] of [["src/lib/api.ts", "gate"], ["src/lib/admin-api.ts", "adminApi"]]) {
     const src = readFileSync(file, "utf8");
-    const body = src.slice(src.indexOf(`export async function ${fn}(`));
-    assert.match(body.split("\n").slice(1, 4).join("\n"), /if \(!\(await apiEnabled\(\)\)\) return apiDisabledResponse\(\);/, `${file} ${fn}`);
+    const body = src.slice(src.search(new RegExp(`(export )?async function ${fn}\\(`)));
+    assert.match(body.split("\n").slice(1, 4).join("\n"), /if \(!\(await apiEnabled\(\)\)\) return( \{ res:)? apiDisabledResponse\(\)/, `${file} ${fn}`);
+  }
+  // api and apiImage start with the gate (switch, token, rate limit) ...
+  const api = readFileSync("src/lib/api.ts", "utf8");
+  for (const fn of ["api", "apiImage"]) {
+    const body = api.slice(api.indexOf(`export async function ${fn}(`));
+    assert.match(body.split("\n")[1], /const g = await gate\((docs|false)\);/, fn);
+  }
+  // ... and only the OpenAPI document of /api skips the token (docs = true).
+  for (const r of routes) {
+    const docs = /\bapi\([\s\S]*,\s*true\)\s*;/.test(readFileSync(r, "utf8"));
+    assert.equal(docs, r.endsWith(join("openapi.json", "route.ts")), r);
   }
 });
 
@@ -88,7 +99,7 @@ test("MCP field: on the API page, default on, level 100, shown only while the AP
   assert.equal(s?.def, "1");
   assert.equal(s?.minLevel, 100);
   assert.deepEqual(s?.show, { key: "gamewe_api_enabled", value: "1" });
-  assert.deepEqual(settingGroups.find((g) => g.id === "api")?.items.map((x) => x.key), ["gamewe_api_enabled", "gamewe_mcp_enabled"]);
+  assert.deepEqual(settingGroups.find((g) => g.id === "api")?.items.map((x) => x.key), ["gamewe_api_enabled", "gamewe_api_open", "gamewe_mcp_enabled"]);
 });
 
 test("MCP off: 404 mcp_disabled, before any token is looked at", async () => {
@@ -103,4 +114,17 @@ test("MCP off: 404 mcp_disabled, before any token is looked at", async () => {
   const guard = body.indexOf("if (isMcp && !(await mcpEnabled())) return apiDisabledResponse(MCP_DISABLED);");
   assert.ok(guard > 0 && guard < body.indexOf("bearerToken("));
   assert.ok(guard < body.indexOf("await mcp("));
+});
+
+test("public API without a token: only an explicit on value opens it", () => {
+  for (const v of [undefined, "", "  ", "0", "off", "of", "2"]) assert.equal(apiOpenSwitch(v), false, String(v));
+  for (const v of ["1", "on", " yes "]) assert.equal(apiOpenSwitch(v), true, v);
+});
+
+test("open-API field: on the API page, default token required, level 100, shown only while the API is on", () => {
+  const s = allSettings.find((x) => x.key === "gamewe_api_open");
+  assert.equal(s?.type, "bool");
+  assert.equal(s?.def, "0");
+  assert.equal(s?.minLevel, 100);
+  assert.deepEqual(s?.show, { key: "gamewe_api_enabled", value: "1" });
 });

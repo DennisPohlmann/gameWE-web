@@ -50,7 +50,7 @@ import { rankingBlockVac, rankingBots, rankingFastdl, rankingFastdlAccess } from
 import { ACCESS_SECRETS, FASTDL_ACCESS, type Access, type AccessField } from "./fastdl-access";
 import { allServers, rankingSummaries } from "./admin-rankings";
 import { RAW_GROUP, READONLY_OPTIONS, settingGroups } from "./admin-settings";
-import { overLimit } from "./api";
+import { fail, failedBefore, overLimit } from "./api";
 import { MCP_DISABLED, apiDisabledResponse } from "./api-switch";
 import { apiEnabled, mcpEnabled } from "./settings";
 import { bearerToken, sameOwner, scopeFor } from "./api-token-core";
@@ -78,22 +78,7 @@ import { ipSorts, type IpSort } from "./table-sort";
 // never read, so there is no CSRF surface, and answers are never cached.
 
 const RATE = 300; // requests per address and minute, and per token
-const FAIL_MAX = 20; // failed authentications per address ...
-const FAIL_MINUTES = 15; // ... and window; then blocked for the window
 const BODY_MAX = 64 * 1024;
-
-const failures = new Map<string, { n: number; until: number }>();
-
-function failedBefore(ip: string): number {
-  const f = failures.get(ip);
-  return f && f.until > Date.now() && f.n >= FAIL_MAX ? Math.ceil((f.until - Date.now()) / 1000) : 0;
-}
-
-function fail(ip: string) {
-  const f = failures.get(ip);
-  if (failures.size > 10000) failures.clear();
-  failures.set(ip, { n: (f && f.until > Date.now() ? f.n : 0) + 1, until: Date.now() + FAIL_MINUTES * 60_000 });
-}
 
 class ApiFail extends Error {
   constructor(

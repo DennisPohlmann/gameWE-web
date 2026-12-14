@@ -187,3 +187,22 @@ test("banned players: the bans list and the profile's ban fields are documented"
 test("the document names no gameWE version", () => {
   assert.equal((doc as unknown as { info: { version: string } }).info.version, "1");
 });
+
+test("token required: every public operation names bearerAuth and 401, the open document none", () => {
+  type Op = { security?: unknown; responses: Record<string, unknown> };
+  const ops = (d: { paths: Record<string, Record<string, Op>> }) =>
+    Object.entries(d.paths).filter(([p]) => !p.startsWith("/admin")).flatMap(([, item]) => Object.values(item));
+  const closed = ops(openApiDocument("css", true));
+  assert.ok(closed.length > 10);
+  for (const o of closed) {
+    assert.deepEqual(o.security, [{ bearerAuth: [] }]);
+    assert.ok(o.responses["401"]);
+  }
+  for (const o of ops(openApiDocument("css", false))) {
+    assert.equal(o.security, undefined);
+    assert.equal(o.responses["401"], undefined);
+  }
+  const info = (d: unknown) => (d as { info: { description: string } }).info.description;
+  assert.match(info(openApiDocument("css", true)), /Authorization: Bearer gwe_/);
+  assert.match(info(openApiDocument("css", false)), /Authentication:\*\* none/);
+});

@@ -274,6 +274,18 @@ const definitions: Omit<SettingGroup, "area">[] = [
         },
       },
       {
+        key: "gamewe_api_open",
+        label: { de: "Öffentliche API ohne Token", en: "Public API without a token" },
+        type: "bool",
+        def: "0",
+        minLevel: 100,
+        show: { key: "gamewe_api_enabled", value: "1" },
+        help: {
+          de: "Nein: /api/v1 liefert Daten nur mit einem API-Token mit der Berechtigung Lesen (Authorization: Bearer gwe_..., unter Mein Konto → API-Tokens), sonst 401. Die Dokumentation unter /api bleibt für alle sichtbar. Ja: jeder darf die öffentliche API ohne Token lesen. Wirkt spätestens nach 30 Sekunden.",
+          en: "No: /api/v1 gives data only with an API token with the scope read (Authorization: Bearer gwe_..., under My account → API tokens), otherwise 401. The documentation on /api stays visible to everyone. Yes: anyone may read the public API without a token. Takes effect within 30 seconds.",
+        },
+      },
+      {
         key: "gamewe_mcp_enabled",
         label: { de: "MCP-Server einschalten", en: "Turn the MCP server on" },
         type: "bool",
@@ -771,7 +783,7 @@ export const settingGroups: SettingGroup[] = [
     },
     items: pick("gamewe_metrics_token", "gamewe_update_check"),
   },
-  { id: "api", area: "services", title: { de: "API", en: "API" }, items: pick("gamewe_api_enabled", "gamewe_mcp_enabled") },
+  { id: "api", area: "services", title: { de: "API", en: "API" }, items: pick("gamewe_api_enabled", "gamewe_api_open", "gamewe_mcp_enabled") },
   {
     id: "notifications",
     area: "services",

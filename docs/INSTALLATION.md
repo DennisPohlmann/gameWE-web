@@ -499,6 +499,15 @@ website", with the schema version the database has and the one it needs);
 until the collector is updated, pages may show errors. An older collector on
 a newer database only warns in `gamewe db status` (update it).
 
+### Update to the release with API tokens for the public API
+
+The public API `/api/v1` now answers only requests with an API token (scope
+read) by default. Scripts and sites that read it need a token from Admin → My
+account → API tokens (`Authorization: Bearer gwe_...`), or an admin with level
+100 turns on Admin → Settings → API → Public API without a token to keep it
+open as before ([CONFIG.md](CONFIG.md#public-api-without-a-token)). The
+documentation `/api` stays open.
+
 ### Update to 1.8
 
 Update together with the collector 1.7: stop both, update the collector first

@@ -620,6 +620,8 @@ const texts: Record<string, string> = {
   "API": "API",
   "Turn the API on": "Укључи API",
   "No: the public API, the admin API, their documentation on /api and the API tokens under My account are off. Existing tokens stay stored. Takes effect within 30 seconds.": "Не: јавни API, admin API, њихова документација на /api и API токени у Мој налог су искључени. Постојећи токени остају сачувани. Ступа на снагу у року од 30 секунди.",
+  "Public API without a token": "Јавни API без токена",
+  "No: /api/v1 gives data only with an API token with the scope read (Authorization: Bearer gwe_..., under My account → API tokens), otherwise 401. The documentation on /api stays visible to everyone. Yes: anyone may read the public API without a token. Takes effect within 30 seconds.": "Не: /api/v1 даје податке само уз API токен са дозволом читања (Authorization: Bearer gwe_..., под Мој налог → API токени), иначе 401. Документација на /api остаје видљива свима. Да: свако може да чита јавни API без токена. Делује у року од 30 секунди.",
   "Turn the MCP server on": "Укључи MCP сервер",
   "No: the MCP server /api/v1/admin/mcp answers 404 and AI clients no longer reach the admin area; the rest of the API stays on. Tokens with MCP stay stored. With the API off, MCP is off too. Takes effect within 30 seconds.": "Не: MCP сервер /api/v1/admin/mcp одговара 404 и AI клијенти више не стижу до администрације; остатак API-ја остаје укључен. Токени са MCP остају сачувани. Кад је API искључен, искључен је и MCP. Ступа на снагу у року од 30 секунди.",
   "The collector picks up changes within a minute. Points already awarded stay as they are.": "Колектор преузима измене у року од минута. Већ додељени поени остају какви јесу.",

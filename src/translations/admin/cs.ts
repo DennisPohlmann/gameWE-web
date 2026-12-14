@@ -620,6 +620,8 @@ const texts: Record<string, string> = {
   "API": "API",
   "Turn the API on": "Zapnout API",
   "No: the public API, the admin API, their documentation on /api and the API tokens under My account are off. Existing tokens stay stored. Takes effect within 30 seconds.": "Ne: veřejné API, administrační API, jejich dokumentace na /api a API tokeny v Můj účet jsou vypnuté. Existující tokeny zůstanou uložené. Projeví se do 30 sekund.",
+  "Public API without a token": "Veřejné API bez tokenu",
+  "No: /api/v1 gives data only with an API token with the scope read (Authorization: Bearer gwe_..., under My account → API tokens), otherwise 401. The documentation on /api stays visible to everyone. Yes: anyone may read the public API without a token. Takes effect within 30 seconds.": "Ne: /api/v1 vrací data jen s API tokenem s oprávněním čtení (Authorization: Bearer gwe_..., v Můj účet → API tokeny), jinak 401. Dokumentace na /api zůstává viditelná pro všechny. Ano: veřejné API může číst kdokoli bez tokenu. Projeví se do 30 sekund.",
   "Turn the MCP server on": "Zapnout MCP server",
   "No: the MCP server /api/v1/admin/mcp answers 404 and AI clients no longer reach the admin area; the rest of the API stays on. Tokens with MCP stay stored. With the API off, MCP is off too. Takes effect within 30 seconds.": "Ne: MCP server /api/v1/admin/mcp odpovídá 404 a AI klienti se už do administrace nedostanou; zbytek API zůstane zapnutý. Tokeny s MCP zůstanou uložené. Když je API vypnuté, je vypnuté i MCP. Projeví se do 30 sekund.",
   "The collector picks up changes within a minute. Points already awarded stay as they are.": "Kolektor převezme změny do minuty. Už udělené body zůstávají, jak jsou.",

@@ -1,7 +1,10 @@
 import "server-only";
+import { headers } from "next/headers";
 import { ApiError, kpd, share } from "./api-params";
 import { apiDisabledResponse } from "./api-switch";
-import { apiEnabled } from "./settings";
+import { apiEnabled, apiOpen } from "./settings";
+import { bearerToken } from "./api-token-core";
+import { authenticate } from "./api-tokens";
 import { basePath } from "./base-path";
 import { clientIp } from "./client-ip";
 import { activity } from "./format";
@@ -45,6 +48,47 @@ export async function overLimit(bucket: string, limit: number, key?: string): Pr
   return 0;
 }
 
+// Failed token authentications (public and admin API) per address: over
+// FAIL_MAX in FAIL_MINUTES the address is blocked for the window.
+const FAIL_MAX = 20;
+const FAIL_MINUTES = 15;
+const failures = new Map<string, { n: number; until: number }>();
+
+export function failedBefore(ip: string): number {
+  const f = failures.get(ip);
+  return f && f.until > Date.now() && f.n >= FAIL_MAX ? Math.ceil((f.until - Date.now()) / 1000) : 0;
+}
+
+export function fail(ip: string) {
+  const f = failures.get(ip);
+  if (failures.size > 10000) failures.clear();
+  failures.set(ip, { n: (f && f.until > Date.now() ? f.n : 0) + 1, until: Date.now() + FAIL_MINUTES * 60_000 });
+}
+
+// Gate of the public API: off (404), unless opened without a token
+// (gamewe_api_open) a valid API token with the scope read (401), the rate
+// limit (429). null: go on; private: the answer needs a token, so shared
+// caches must not keep it.
+async function gate(docs: boolean): Promise<{ res: Response } | { res: null; private: boolean }> {
+  if (!(await apiEnabled())) return { res: apiDisabledResponse() };
+  const open = docs || (await apiOpen());
+  if (!open) {
+    const ip = await clientIp();
+    const wait = failedBefore(ip);
+    if (wait) return { res: json({ error: "rate limit" }, 429, { "retry-after": String(wait) }) };
+    const token = bearerToken((await headers()).get("authorization"));
+    const auth = token ? await authenticate(token) : null;
+    if (!auth || !auth.token.scopes.includes("read")) {
+      // A valid token without read is no guess: only unknown tokens count as failures.
+      if (!auth) fail(ip);
+      return { res: json({ error: auth ? "this token lacks the scope read" : "a valid API token is required (Authorization: Bearer gwe_...)" }, auth ? 403 : 401, auth ? {} : { "www-authenticate": 'Bearer realm="gameWE API"' }) };
+    }
+  }
+  const wait = await overLimit("api", LIMIT);
+  if (wait) return { res: json({ error: "rate limit" }, 429, { "retry-after": String(wait) }) };
+  return { res: null, private: !open };
+}
+
 // Fallback of the documentation's examples when no ranking can be read.
 export const EXAMPLE_GAME_FALLBACK = "css";
 
@@ -63,13 +107,13 @@ export async function defaultGame(): Promise<string> {
   return EXAMPLE_GAME_FALLBACK;
 }
 
-export async function api(handler: () => Promise<unknown | null>): Promise<Response> {
-  if (!(await apiEnabled())) return apiDisabledResponse();
-  const wait = await overLimit("api", LIMIT);
-  if (wait) return json({ error: "rate limit" }, 429, { "retry-after": String(wait) });
+// docs: the OpenAPI document of /api, readable without a token.
+export async function api(handler: () => Promise<unknown | null>, docs = false): Promise<Response> {
+  const g = await gate(docs);
+  if (g.res) return g.res;
   try {
     const data = await handler();
-    return data === null ? json({ error: "not found" }, 404) : json(data, 200);
+    return data === null ? json({ error: "not found" }, 404) : json(data, 200, g.private ? { "cache-control": "private, max-age=30" } : {});
   } catch (err) {
     if (err instanceof ApiError) return json({ error: err.message }, err.status);
     console.error("api:", err instanceof Error ? err.message : err);
@@ -80,16 +124,16 @@ export async function api(handler: () => Promise<unknown | null>): Promise<Respo
 // Picture endpoints (banners): rate limited, with CORS, like the JSON ones.
 // handler answers the PNG of the website's banner route, or null (404).
 export async function apiImage(handler: () => Promise<Response | null>): Promise<Response> {
-  if (!(await apiEnabled())) return apiDisabledResponse();
-  const wait = await overLimit("api", LIMIT);
-  if (wait) return json({ error: "rate limit" }, 429, { "retry-after": String(wait) });
+  const g = await gate(false);
+  if (g.res) return g.res;
   try {
     const res = await handler();
     if (!res || !res.ok) return json({ error: "not found" }, 404);
-    const headers = new Headers(res.headers);
-    headers.set("access-control-allow-origin", "*");
-    headers.set("x-content-type-options", "nosniff");
-    return new Response(res.body, { status: 200, headers });
+    const h = new Headers(res.headers);
+    h.set("access-control-allow-origin", "*");
+    h.set("x-content-type-options", "nosniff");
+    if (g.private) h.set("cache-control", (h.get("cache-control") ?? "").replace(/\bpublic\b/, "private") || "private");
+    return new Response(res.body, { status: 200, headers: h });
   } catch (err) {
     if (err instanceof ApiError) return json({ error: err.message }, err.status);
     console.error("api:", err instanceof Error ? err.message : err);

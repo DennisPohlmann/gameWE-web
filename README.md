@@ -19,7 +19,8 @@ on MariaDB/MySQL, PostgreSQL or Microsoft SQL Server. It
   (rankings, players, countries, states, cities, clans, weapons, maps with
   heatmaps, awards, ranks, servers, events, hall of fame, player maps,
   search, TeamSpeak and the banners as PNG; documented on `/api` with
-  Scalar), forum signatures, server banners and a TeamSpeak banner,
+  Scalar, readable by everyone), by default only with an API token (an admin
+  can open it to everyone), forum signatures, server banners and a TeamSpeak banner,
 - offers an admin API (`/api/v1/admin`) with which scripts do everything the
   admin area does, with an admin's API token (Admin → My account → API tokens),
   limited per token to read, change and an MCP server for AI clients (every

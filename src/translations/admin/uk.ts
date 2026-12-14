@@ -620,6 +620,8 @@ const texts: Record<string, string> = {
   "API": "API",
   "Turn the API on": "Увімкнути API",
   "No: the public API, the admin API, their documentation on /api and the API tokens under My account are off. Existing tokens stay stored. Takes effect within 30 seconds.": "Ні: публічний API, API адміністрування, їхня документація на /api і API-токени в «Мій обліковий запис» вимкнені. Наявні токени залишаються збереженими. Діє протягом 30 секунд.",
+  "Public API without a token": "Публічний API без токена",
+  "No: /api/v1 gives data only with an API token with the scope read (Authorization: Bearer gwe_..., under My account → API tokens), otherwise 401. The documentation on /api stays visible to everyone. Yes: anyone may read the public API without a token. Takes effect within 30 seconds.": "Ні: /api/v1 віддає дані лише з API-токеном із правом читання (Authorization: Bearer gwe_..., у Мій обліковий запис → API-токени), інакше 401. Документація на /api лишається видимою для всіх. Так: будь-хто може читати публічний API без токена. Діє протягом 30 секунд.",
   "Turn the MCP server on": "Увімкнути MCP-сервер",
   "No: the MCP server /api/v1/admin/mcp answers 404 and AI clients no longer reach the admin area; the rest of the API stays on. Tokens with MCP stay stored. With the API off, MCP is off too. Takes effect within 30 seconds.": "Ні: MCP-сервер /api/v1/admin/mcp відповідає 404, і ШІ-клієнти більше не потрапляють до адміністрування; решта API залишається увімкненою. Токени з MCP залишаються збереженими. Коли API вимкнено, MCP теж вимкнено. Діє протягом 30 секунд.",
   "The collector picks up changes within a minute. Points already awarded stay as they are.": "Колектор врахує зміни протягом хвилини. Уже нараховані очки залишаються як є.",

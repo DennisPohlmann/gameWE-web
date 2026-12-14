@@ -110,6 +110,7 @@ removed from `web.env`.
 | Steam → Steam Web API key | `gamewe_steam_api_key` | `STEAM_API_KEY` | - | 32 hex characters |
 | Monitoring → Token for /-/metrics | `gamewe_metrics_token` | `GAMEWE_METRICS_TOKEN` | - | at least 16 characters |
 | API → Turn the API on | `gamewe_api_enabled` | `API_ENABLED` (`on`/`off`) | on | `1` / `0` |
+| API → Public API without a token | `gamewe_api_open` | - | off | `1` / `0` |
 | API → Turn the MCP server on | `gamewe_mcp_enabled` | - | on | `1` / `0` |
 
 The Steam Web API key (https://steamcommunity.com/dev/apikey) and the
@@ -364,6 +365,29 @@ The website itself, `/sig/...`, `/banner/...`, the event feeds and `/-/metrics`
 are not part of the API and keep working. A change takes effect without a
 restart, within 30 seconds. While the database cannot be reached the API counts
 as off too, because the switch cannot be read.
+
+## Public API without a token
+
+Admin → Settings → API → Public API without a token (`gamewe_api_open`,
+default off, level 100, shown only while the API is on). While it is off,
+every path of the public API under `/api/v1` (the banner pictures there
+too) gives data only with an API token that has the scope read, sent as
+`Authorization: Bearer gwe_...` (tokens: Admin → My account → API tokens,
+see [USAGE.md](USAGE.md#admin-area)): without a token or with an unknown,
+revoked or expired one the answer is `401`
+`{"error":"a valid API token is required ..."}` with `WWW-Authenticate`, a
+token without read gets `403`. Twenty failed tokens from one address in 15
+minutes block it for 15 minutes (`429`), counted together with the admin
+API. Answers with a token are sent `Cache-Control: private`, so no shared
+cache keeps them. The documentation `/api` and `/api/openapi.json` stay
+readable for everyone; `openapi.json` then marks every operation with the
+bearer token. Set to yes, anyone may read the public API without a token, as
+before this setting existed.
+
+This applies to existing installations too: after the update the public API
+needs a token until an admin turns this setting on. `/sig/...`, `/banner/...`,
+the event feeds and the website itself are not part of the API and stay
+open. A change takes effect within 30 seconds.
 
 Below it, Admin → Settings → API → Turn the MCP server on (default on, also
 level 100, shown only while the API is on) switches only the MCP server

@@ -29,6 +29,12 @@ export function mcpSwitch(api: boolean, stored: string | undefined): boolean {
   return api && apiSwitch(stored).on;
 }
 
+// The public API without a token (gamewe_api_open): only an explicit on value
+// opens it; unset, empty or unknown keeps the token requirement.
+export function apiOpenSwitch(stored: string | undefined): boolean {
+  return (stored ?? "").trim() !== "" && apiSwitch(stored).on;
+}
+
 // 404 with API_DISABLED, the answer of every API path while it is off.
 export function apiDisabledResponse(body: typeof API_DISABLED | typeof MCP_DISABLED = API_DISABLED): Response {
   return new Response(JSON.stringify(body), {

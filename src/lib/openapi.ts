@@ -1996,12 +1996,16 @@ export const gameCodeOk = (code: string) => /^[A-Za-z0-9_-]{1,32}$/.test(code);
 // The document with `game` (the first ranking of the site, see defaultGame
 // in api.ts) in every example and "try it" request; a code that is no
 // valid ranking code falls back to "css".
-export function openApiDocument(game = "css") {
+// tokenRequired: the public API needs an API token (gamewe_api_open off).
+export function openApiDocument(game = "css", tokenRequired = false) {
   const code = gameCodeOk(game) ? game : "css";
-  return JSON.parse(JSON.stringify(buildDocument()).replaceAll(EXAMPLE_GAME, code));
+  return JSON.parse(JSON.stringify(buildDocument(tokenRequired)).replaceAll(EXAMPLE_GAME, code));
 }
 
-function buildDocument() {
+function buildDocument(tokenRequired: boolean) {
+  const auth = tokenRequired
+    ? { security: [{ bearerAuth: [] }], unauthorized: { "401": errorResponse("No valid API token (Authorization: Bearer gwe_...)"), "403": errorResponse("The token lacks the scope read") } }
+    : { security: undefined, unauthorized: {} };
   const paths: Record<string, unknown> = {
     "/": {
       get: {
@@ -2009,7 +2013,9 @@ function buildDocument() {
         tags: ["Index"],
         summary: "API index",
         description: "Version and the list of endpoints.",
+        security: auth.security,
         responses: {
+          ...auth.unauthorized,
           "200": {
             description: "OK",
             content: { "application/json": { schema: obj({ version: int("API version"), docs: str("Path of this documentation"), endpoints: arr(str("")) }), example: apiIndex() } },
@@ -2032,8 +2038,10 @@ function buildDocument() {
         summary: e.summary,
         description: e.description,
         parameters: params.length ? params.map(({ example, ...p }) => (example === undefined ? p : { ...p, example })) : undefined,
+        security: auth.security,
         responses: {
           "200": ok,
+          ...auth.unauthorized,
           ...(params.some((p) => p.in === "query") ? { "400": errorResponse("Invalid query parameter (the message names it and what it accepts)") } : {}),
           ...(e.notFound ? { "404": errorResponse(e.notFound) } : {}),
           "429": errorResponse("Too many requests (more than 120 per minute from one address); see Retry-After"),
@@ -2052,12 +2060,16 @@ function buildDocument() {
       description: [
         "Read-only JSON API of the gameWE statistics. It returns only what the website shows to everyone: no IP addresses, no chat, no hidden players, no admin data, no hidden rankings. Banned players are shown where the website shows them: on the bans list and their profile.",
         "",
-        "- **Authentication:** none (the admin API below needs an API token).",
+        tokenRequired
+          ? "- **Authentication:** an API token with the scope read, sent as `Authorization: Bearer gwe_...` (the site's admins make tokens under Admin → My account → API tokens); without one the answer is `401`. This documentation stays readable without a token. A site's admin can open the public API to everyone (Admin → Settings → API)."
+          : "- **Authentication:** none on this site; its admin opened the public API to everyone (the admin API below needs an API token).",
         "- **Rate limit:** 120 requests per minute and client address; above that the answer is `429` with a `Retry-After` header.",
-        "- **Caching:** answers may be cached for 30 seconds (`Cache-Control: public, max-age=30`); banners as long as on the website (1 to 15 minutes).",
         "- **Banners** (`/players/{id}/banner`, `/rankings/{game}/servers/{id}/banner`, `/voice/teamspeak/banner`) answer `image/png`, errors as JSON; they are the same pictures as the website's `/banner/...png` addresses.",
         "- **Settings:** endpoints of parts the site's admin turned off (live map, player map, events, hall of fame, TeamSpeak) answer 404 like the website.",
-        "- **CORS:** `Access-Control-Allow-Origin: *`, so pages on other sites can call it from the browser.",
+        tokenRequired
+          ? "- **CORS:** `Access-Control-Allow-Origin: *`, but a token belongs on a server, never in a web page: call the API from your own server."
+          : "- **CORS:** `Access-Control-Allow-Origin: *`, so pages on other sites can call it from the browser.",
+        `- **Caching:** answers may be cached for 30 seconds (\`Cache-Control: ${tokenRequired ? "private" : "public"}, max-age=30\`); banners as long as on the website (1 to 15 minutes).`,
         "- **Times** are Unix timestamps in seconds; days are `YYYY-MM-DD`.",
         `- **Lists** are paged: \`limit\` (1-${MAX_LIMIT}, default ${DEFAULT_LIMIT}) and \`page\` (from 1) or \`offset\`. The answer is \`{ data, pagination, links }\`: \`pagination\` has page, limit, offset, total and totalPages; \`links\` has self, first, prev, next and last (null at the ends). Lists with \`sort\` accept the listed fields and \`order=asc|desc\`.`,
         "- **Errors** are `{ \"error\": \"...\" }`: `400` for an invalid parameter (the message says which and what it accepts), `404` for anything unknown or not public, also for unknown paths under `/api/v1`. Unknown parameters are ignored.",
