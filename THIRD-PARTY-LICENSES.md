@@ -130,7 +130,7 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | safe-buffer | 5.2.1 | https://github.com/feross/safe-buffer |
 | string_decoder | 1.3.0 | https://github.com/nodejs/string_decoder |
 | tarn | 3.1.2 | https://github.com/knex/tarn.js |
-| tedious | 20.3.9 | https://github.com/tediousjs/tedious |
+| tedious | 20.4.4 | https://github.com/tediousjs/tedious |
 | wsl-utils | 1.0.1 | https://github.com/sindresorhus/wsl-utils |
 
 ### Apache-2.0
@@ -170,7 +170,6 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | Package | Version | Project |
 |---------|---------|---------|
 | source-map-js | 1.3.0 | https://github.com/7rulnik/source-map-js |
-| @js-joda/core | 6.3.2 | https://github.com/js-joda/js-joda |
 | buffer-equal-constant-time | 1.0.1 | git@github.com:goinstant/buffer-equal-constant-time |
 | ieee754 | 1.2.1 | https://github.com/feross/ieee754 |
 

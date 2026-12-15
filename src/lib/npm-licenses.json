@@ -260,11 +260,6 @@
   "platform": true
  },
  {
-  "name": "@js-joda/core",
-  "version": "6.3.2",
-  "license": "BSD-3-Clause"
- },
- {
   "name": "@next/env",
   "version": "16.5.1",
   "license": "MIT"
@@ -847,7 +842,7 @@
  },
  {
   "name": "tedious",
-  "version": "20.3.9",
+  "version": "20.4.4",
   "license": "MIT"
  },
  {
