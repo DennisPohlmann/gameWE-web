@@ -261,7 +261,7 @@
  },
  {
   "name": "@next/env",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT"
  },
  {
@@ -337,55 +337,55 @@
  },
  {
   "name": "@next/swc-darwin-arm64",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-darwin-x64",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-arm64-gnu",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-arm64-musl",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-x64-gnu",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-linux-x64-musl",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-win32-arm64-msvc",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@next/swc-win32-x64-msvc",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT",
   "platform": true
  },
  {
   "name": "@scalar/api-reference",
-  "version": "1.88.1",
+  "version": "1.88.2",
   "license": "MIT",
   "note": "browser bundle of /api (public/vendor/scalar)"
  },
@@ -652,7 +652,7 @@
  },
  {
   "name": "mssql",
-  "version": "12.8.4",
+  "version": "12.8.6",
   "license": "MIT"
  },
  {
@@ -672,7 +672,7 @@
  },
  {
   "name": "next",
-  "version": "16.5.2",
+  "version": "16.5.3",
   "license": "MIT"
  },
  {

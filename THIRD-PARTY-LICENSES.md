@@ -29,10 +29,10 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 
 | Package | Version | Project |
 |---------|---------|---------|
-| next | 16.5.2 | https://github.com/vercel/next.js |
-| @next/env | 16.5.2 | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-gnu | 16.5.2 | https://github.com/vercel/next.js |
-| @next/swc-linux-x64-musl | 16.5.2 | https://github.com/vercel/next.js |
+| next | 16.5.3 | https://github.com/vercel/next.js |
+| @next/env | 16.5.3 | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-gnu | 16.5.3 | https://github.com/vercel/next.js |
+| @next/swc-linux-x64-musl | 16.5.3 | https://github.com/vercel/next.js |
 | @next/safe-image-optimization | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
 | @next/safe-image-optimization-linux-x64-gnu | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
 | @next/safe-image-optimization-linux-x64-musl | 0.0.5 | https://github.com/vercel-labs/next-safe-image-optimization |
@@ -120,7 +120,7 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | lodash.isstring | 4.0.1 | https://github.com/lodash/lodash |
 | lodash.once | 4.1.1 | https://github.com/lodash/lodash |
 | ms | 2.1.3 | https://github.com/vercel/ms |
-| mssql | 12.8.4 | https://github.com/tediousjs/node-mssql |
+| mssql | 12.8.6 | https://github.com/tediousjs/node-mssql |
 | native-duplexpair | 1.0.0 | https://github.com/tediousjs/native-duplexpair |
 | open | 11.0.4 | https://github.com/sindresorhus/open |
 | powershell-utils | 0.2.1 | https://github.com/sindresorhus/powershell-utils |
@@ -227,7 +227,7 @@ the links above.
 
 The page `/api` renders the OpenAPI description of the public API with the
 self-hosted browser bundle of **Scalar API Reference**
-(`@scalar/api-reference` 1.88.1, devDependency, https://github.com/scalar/scalar,
+(`@scalar/api-reference` 1.88.2, devDependency, https://github.com/scalar/scalar,
 MIT). `npm run build` copies `dist/browser/standalone.js` to
 `public/vendor/scalar/standalone.js` together with Scalar's MIT license text
 (`public/vendor/scalar/LICENSE.txt`); nothing is loaded from Scalar's
