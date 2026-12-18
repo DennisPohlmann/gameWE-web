@@ -120,7 +120,7 @@ CC0-1.0, MPL-2.0, IJG), listed with their license texts in each package's
 | lodash.isstring | 4.0.1 | https://github.com/lodash/lodash |
 | lodash.once | 4.1.1 | https://github.com/lodash/lodash |
 | ms | 2.1.3 | https://github.com/vercel/ms |
-| mssql | 12.8.6 | https://github.com/tediousjs/node-mssql |
+| mssql | 12.8.9 | https://github.com/tediousjs/node-mssql |
 | native-duplexpair | 1.0.0 | https://github.com/tediousjs/native-duplexpair |
 | open | 11.0.4 | https://github.com/sindresorhus/open |
 | powershell-utils | 0.2.1 | https://github.com/sindresorhus/powershell-utils |

@@ -652,7 +652,7 @@
  },
  {
   "name": "mssql",
-  "version": "12.8.6",
+  "version": "12.8.9",
   "license": "MIT"
  },
  {
