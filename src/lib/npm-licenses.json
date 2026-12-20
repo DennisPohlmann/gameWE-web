@@ -385,7 +385,7 @@
  },
  {
   "name": "@scalar/api-reference",
-  "version": "1.88.2",
+  "version": "1.89.0",
   "license": "MIT",
   "note": "browser bundle of /api (public/vendor/scalar)"
  },
