@@ -29,7 +29,9 @@ export async function mapThumb(code: string, realgame: string | null | undefined
 
 // Only plain files (lstat: no symlinks) up to MAX_IMAGE; your folder first.
 async function ownFile(code: string, realgame: string | null | undefined, map: string) {
-  for (const root of [OWN_MAP_IMAGES, path.join(process.cwd(), "map-images")]) {
+  // Untraced: traced, the dynamic paths below pull the whole project into
+  // .next/standalone; Dockerfile and Makefile copy the folder instead.
+  for (const root of [OWN_MAP_IMAGES, path.join(/* turbopackIgnore: true */ process.cwd(), "map-images")]) {
     for (const rel of mapImageNames(code, realgame, map) ?? []) {
       const file = path.join(root, rel);
       const st = await lstat(file).catch(() => null);

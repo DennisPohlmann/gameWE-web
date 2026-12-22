@@ -36,7 +36,9 @@ function roots(): string[] {
     const w = retiredDirWarning("OVERVIEWS_DIR", env("OVERVIEWS_DIR"), OWN_OVERVIEWS);
     if (w) console.warn(w);
   }
-  return [path.join(process.cwd(), "overviews"), OWN_OVERVIEWS];
+  // Untraced: traced, the dynamic paths below pull the whole project into
+  // .next/standalone; Dockerfile and Makefile copy the folder instead.
+  return [path.join(/* turbopackIgnore: true */ process.cwd(), "overviews"), OWN_OVERVIEWS];
 }
 
 async function scanDir(dir: string, key: string, into: Map<string, Entry>) {
