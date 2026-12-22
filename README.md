@@ -116,7 +116,14 @@ The admin area has its own look (light or dark); pictures of it are in
 - The [gameWE collector](https://github.com/DennisPohlmann/gameWE-collector)
   with its database: MariaDB 11.4 or 12.3, PostgreSQL 17 or 18, or SQL Server 2022
 - Docker (the image brings Node.js 26 LTS on Alpine Linux), or Node.js 22 or
-  newer for the tar.gz (Node.js 26 LTS recommended)
+  newer for the tar.gz (Node.js 26 LTS recommended), on these platforms (no
+  32-bit builds, no Windows or macOS):
+
+  | System | CPU | Package | Container image |
+  |--------|-----|---------|-----------------|
+  | Linux | x86_64 (amd64) | `gamewe-web-<version>-linux-amd64.tar.gz` | `linux/amd64` |
+  | Linux | ARM64 (arm64) | `gamewe-web-<version>-linux-arm64.tar.gz` | `linux/arm64` |
+  | Linux | RISC-V 64 (riscv64) | `gamewe-web-<version>-linux-riscv64.tar.gz` | `linux/riscv64` |
 - A reverse proxy with TLS (nginx, Caddy, Apache) in front of port 3000
 
 ## Quick start with Docker
@@ -356,7 +363,7 @@ and the reverse proxy: [docs/INSTALLATION.md](docs/INSTALLATION.md).
 ## Building
 
 ```bash
-make package    # dist/gamewe-web-<version>-linux-amd64.tar.gz + .sha256
+make package    # dist/gamewe-web-<version>-linux-amd64.tar.gz + .sha256; ARCH=arm64|riscv64 for the others
 make image      # local Docker image gamewe-web:<version>
 ```
 

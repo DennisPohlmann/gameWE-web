@@ -7,7 +7,23 @@ There are two ways to run it, and both read the same settings:
 - **A: container** (Docker, Docker Compose or [Podman](#with-podman)), the image
   `ghcr.io/dennispohlmann/gamewe-web`
 - **B: tar.gz with systemd**, the archive
-  `gamewe-web-<version>-linux-amd64.tar.gz` from the GitHub release
+  `gamewe-web-<version>-linux-<cpu>.tar.gz` from the GitHub release
+
+Platforms (64-bit Linux only; no 32-bit builds, no Windows or macOS). The
+image is one multi-platform image, so `docker pull` takes the one for your
+machine:
+
+| System | CPU | Package | Container image |
+|--------|-----|---------|-----------------|
+| Linux | x86_64 (amd64) | `gamewe-web-<version>-linux-amd64.tar.gz` | `linux/amd64` |
+| Linux | ARM64 (arm64) | `gamewe-web-<version>-linux-arm64.tar.gz` | `linux/arm64` |
+| Linux | RISC-V 64 (riscv64) | `gamewe-web-<version>-linux-riscv64.tar.gz` | `linux/riscv64` |
+
+The JavaScript is the same in all of them; only sharp (the map pictures of
+the banners) is built for the CPU. On riscv64 the container uses sharp's
+WebAssembly build (there is none for Alpine on riscv64), which is slower but
+gives the same pictures. The examples below use `amd64`; put in your CPU
+(`uname -m`: `x86_64` is `amd64`, `aarch64` is `arm64`).
 
 Both run the same server. Pick the container if Docker already runs on the
 machine, and the tar.gz if you prefer a plain service next to the collector.
@@ -18,7 +34,7 @@ machine, and the tar.gz if you prefer a plain service next to the collector.
 |------|-------|
 | The gameWE collector | Installed, with its database set up (section 1.2). Its full guide: [collector INSTALLATION.md](https://github.com/DennisPohlmann/gameWE-collector/blob/main/docs/INSTALLATION.md). |
 | Database | **MariaDB 11.4 or 12.3**, **PostgreSQL 17 or 18** or **Microsoft SQL Server 2022** (tested on every release; SQL Server notes: [collector DATABASE.md](https://github.com/DennisPohlmann/gameWE-collector/blob/main/docs/DATABASE.md#sql-server)). MySQL 8 is not supported by the collector's schema scripts. |
-| Node.js 22 or newer | Only for the tar.gz (Node.js 26 LTS recommended). The container brings its own Node.js 26. |
+| Node.js 22 or newer | Only for the tar.gz (Node.js 26 LTS recommended; on riscv64 the distribution's package). The container brings its own Node.js 26. |
 | Reverse proxy with TLS | nginx, Caddy, Apache or similar in front of port 3000 (see [section 6](#6-reverse-proxy)). |
 | A secret | At least 32 characters for the admin session: `openssl rand -hex 32`. |
 
@@ -429,8 +445,8 @@ login ghcr.io` first (a token with `read:packages`). All values:
 
 ### Install
 
-Download `gamewe-web-<version>-linux-amd64.tar.gz` and its `.sha256` from the
-GitHub release, then:
+Download `gamewe-web-<version>-linux-<cpu>.tar.gz` (`amd64`, `arm64` or
+`riscv64`) and its `.sha256` from the GitHub release, then:
 
 ```bash
 sha256sum -c gamewe-web-<version>-linux-amd64.tar.gz.sha256

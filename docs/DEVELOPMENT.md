@@ -89,15 +89,32 @@ another version.
 
 ```bash
 make package    # dist/gamewe-web-<version>-linux-amd64.tar.gz + .sha256
-make image      # local Docker image gamewe-web:<version>
+make package ARCH=arm64     # or riscv64: the same build with sharp for that CPU
+make image      # local Docker image gamewe-web:<version> (the build machine's platform)
+```
+
+`make package` runs the same build for every `ARCH`: the output is JavaScript, only
+sharp, the one native module (map pictures of the banners,
+`src/lib/map-images.ts`), is swapped by `tools/sharp-target.sh` for the
+glibc and musl builds of that CPU from `package-lock.json` (npm checks the
+hashes); where none exists (musl on riscv64) it puts in sharp's WebAssembly
+build. The Dockerfile does the same for musl: its build stage runs on the
+build machine's platform (SWC has no riscv64 build), the runtime stage is
+`alpine:3.25` with Alpine's `nodejs` package (the node image has no
+riscv64). An image for another platform needs QEMU (binfmt) for the
+runtime stage's `apk`:
+
+```bash
+docker buildx build --platform linux/arm64 -t gamewe-web:arm64 .
 ```
 
 The version comes from a `v*` git tag on HEAD, otherwise from `VERSION`.
 
 GitHub Actions (`.github/workflows/build.yml`) builds and checks every push
 (any branch) and every pull request the way a release is built (type check,
-tests, build, Helm chart, tar.gz as a workflow artifact for 7 days, container
-image with Trivy scan). Only a push to `main` (and the weekly run) publishes
+tests, build, Helm chart, one tar.gz per CPU as workflow artifacts for 7
+days, the container image for linux/amd64, linux/arm64 and linux/riscv64
+with a Trivy scan of each). Only a push to `main` (and the weekly run) publishes
 the image `ghcr.io/dennispohlmann/gamewe-web` with the tag `edge`; nothing
 else is published without a release run. The image's runtime stage is always built
 without the build cache, so its `apk upgrade` takes in the newest Alpine
