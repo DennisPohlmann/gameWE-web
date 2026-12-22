@@ -14,8 +14,11 @@ case $arch in
   *) echo "sharp-target: unknown ARCH $arch (amd64, arm64 or riscv64)" >&2; exit 1 ;;
 esac
 [ -d "$dir/node_modules/sharp" ] || { echo "sharp-target: no sharp in $dir" >&2; exit 1; }
+# older npm ignores --os/--cpu/--libc and would install the build machine's sharp
+[ "$(npm config get libc)" != undefined ] || { echo "sharp-target: npm $(npm -v) has no --libc, needs npm 10 or newer" >&2; exit 1; }
 
 rm -rf "$dir"/node_modules/@img/sharp-linux* "$dir"/node_modules/@img/sharp-libvips-*
+mkdir -p "$dir"/node_modules/@img
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp package.json package-lock.json "$tmp"/
