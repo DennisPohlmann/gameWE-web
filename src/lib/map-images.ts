@@ -29,8 +29,8 @@ export async function mapThumb(code: string, realgame: string | null | undefined
 
 // Only plain files (lstat: no symlinks) up to MAX_IMAGE; your folder first.
 async function ownFile(code: string, realgame: string | null | undefined, map: string) {
-  // Untraced: traced, the dynamic paths below pull the whole project into
-  // .next/standalone; Dockerfile and Makefile copy the folder instead.
+  // Not traced: with the run-time names joined below, Next.js would copy the
+  // whole project into .next/standalone; Dockerfile and Makefile copy the folder.
   for (const root of [OWN_MAP_IMAGES, path.join(/* turbopackIgnore: true */ process.cwd(), "map-images")]) {
     for (const rel of mapImageNames(code, realgame, map) ?? []) {
       const file = path.join(root, rel);

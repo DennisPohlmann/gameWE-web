@@ -35,7 +35,10 @@ function roots(): string[] {
     const w = retiredDirWarning("TEMPLATES_DIR", env("TEMPLATES_DIR"), OWN_TEMPLATES);
     if (w) console.warn(w);
   }
-  return [path.join(process.cwd(), "templates"), OWN_TEMPLATES];
+  // Not traced (here and in scan): Next.js would copy every templates folder
+  // it finds, an old dist/ too, into .next/standalone; Dockerfile and Makefile
+  // copy templates/.
+  return [path.join(/* turbopackIgnore: true */ process.cwd(), "templates"), OWN_TEMPLATES];
 }
 
 async function scan(root: string): Promise<Template[]> {
@@ -47,13 +50,13 @@ async function scan(root: string): Promise<Template[]> {
   }
   const out: Template[] = [];
   for (const id of names) {
-    const file = path.join(root, id, "theme.css");
+    const file = path.join(/* turbopackIgnore: true */ root, id, "theme.css");
     const st = await lstat(file).catch(() => null);
     if (!st?.isFile() || st.size > MAX_CSS) continue;
-    const chart = path.join(root, id, "chart.json");
+    const chart = path.join(/* turbopackIgnore: true */ root, id, "chart.json");
     const cst = await lstat(chart).catch(() => null);
     const mtime = Math.max(st.mtimeMs, cst?.isFile() ? cst.mtimeMs : 0);
-    out.push({ id, name: await readName(path.join(root, id, "template.json"), id), file, chart, mtime: Math.floor(mtime) });
+    out.push({ id, name: await readName(path.join(/* turbopackIgnore: true */ root, id, "template.json"), id), file, chart, mtime: Math.floor(mtime) });
   }
   return out;
 }

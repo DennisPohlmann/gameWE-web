@@ -36,8 +36,8 @@ function roots(): string[] {
     const w = retiredDirWarning("OVERVIEWS_DIR", env("OVERVIEWS_DIR"), OWN_OVERVIEWS);
     if (w) console.warn(w);
   }
-  // Untraced: traced, the dynamic paths below pull the whole project into
-  // .next/standalone; Dockerfile and Makefile copy the folder instead.
+  // Not traced: with the run-time names joined below, Next.js would copy the
+  // whole project into .next/standalone; Dockerfile and Makefile copy the folder.
   return [path.join(/* turbopackIgnore: true */ process.cwd(), "overviews"), OWN_OVERVIEWS];
 }
 
