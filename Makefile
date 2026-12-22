@@ -5,8 +5,9 @@ VERSION ?= $(shell git describe --tags --exact-match --match 'v*' 2>/dev/null | 
 ifeq ($(VERSION),)
 VERSION := $(shell cat VERSION)
 endif
-ARCH    := linux-amd64
-PKG     := gamewe-web-$(VERSION)-$(ARCH)
+# CPU of the package: amd64, arm64 or riscv64 (make package ARCH=arm64).
+ARCH    ?= amd64
+PKG     := gamewe-web-$(VERSION)-linux-$(ARCH)
 IMAGE   ?= gamewe-web
 
 .PHONY: build package image clean
@@ -15,12 +16,15 @@ build:
 	npm ci
 	npm run build
 
-# dist/gamewe-web-<version>-linux-amd64.tar.gz unpacks to /opt/gamewe/web and the systemd unit.
+# dist/gamewe-web-<version>-linux-<arch>.tar.gz unpacks to /opt/gamewe/web and the systemd unit.
 # Built with a placeholder sub path; the unit applies BASE_PATH from web.env at start.
+# The JavaScript is the same for every CPU; only sharp is swapped for ARCH's
+# (glibc and musl builds, tools/sharp-target.sh).
 package: export BASE_PATH = /__gamewe_base__
 package: build
 	rm -rf dist/root && mkdir -p dist/root/opt/gamewe/web dist/root/etc/systemd/system dist/root/etc/gamewe/web
 	cp -r .next/standalone/. dist/root/opt/gamewe/web/
+	tools/sharp-target.sh dist/root/opt/gamewe/web $(ARCH) glibc musl
 	mkdir -p dist/root/opt/gamewe/web/.next dist/root/opt/gamewe/web/public
 	cp -r .next/static dist/root/opt/gamewe/web/.next/static
 	cp -r public/. dist/root/opt/gamewe/web/public/
