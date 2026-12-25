@@ -660,11 +660,13 @@ table.stats.psum td.psum-list { padding: 0; white-space: normal; vertical-align:
 .psum .radar-wrap .radar { max-width: none; overflow: visible; }
 .psum .radar-label { font-size: 11.5px; }
 .psum dl { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); margin: 0; }
-.psum-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 8px; align-items: center; padding: 2px 4px; border-top: 1px solid var(--border); }
+.psum-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; border-top: 1px solid var(--border); }
 .psum-row:first-child { border-top-color: transparent; }
 .psum .meter { vertical-align: top; }
-.psum-row dt { color: var(--th-text); font-weight: bold; }
-.psum-row dd { margin: 0; min-width: 0; }
+/* The label fills the row's height, so its edge is a line from top to bottom
+   between label and value, like the cell border in the profile. */
+.psum-row dt { align-self: stretch; display: flex; align-items: center; padding: 2px 4px; border-inline-end: 1px solid var(--border); color: var(--th-text); font-weight: bold; }
+.psum-row dd { margin: 0; min-width: 0; padding: 2px 4px; }
 .psum .spark { width: 100%; min-width: 0; max-width: 240px; height: auto; }
 @container (max-width: 640px) {
   .psum > colgroup { display: none; }

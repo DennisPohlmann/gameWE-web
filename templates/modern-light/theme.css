@@ -326,7 +326,7 @@ html[data-skin] .ranking-total td { border-top: 1px solid var(--m-line); }
 html[data-skin] tr.ranking-line td, html[data-skin] tr.server-line td { background: var(--surface); color: var(--text); }
 html[data-skin] tr.ranking-line:nth-child(even) td, html[data-skin] tr.server-line:nth-child(even) td { background: var(--m-zebra); }
 /* The player summary list looks like the profile beside it: zebra rows, no lines, same height. */
-html[data-skin] .psum-row { border-top: 0; }
+html[data-skin] .psum-row, html[data-skin] .psum-row dt { border: 0; }
 html[data-skin] .psum-row:nth-child(even) { background: var(--m-zebra); }
 html[data-skin] tr.ranking-line:hover td, html[data-skin] tr.server-line:hover td { background: var(--m-hover); }
 html[data-skin] tr.ranking-line a, html[data-skin] tr.server-line a { color: var(--text); }
