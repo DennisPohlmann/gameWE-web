@@ -119,7 +119,13 @@ export default async function MapPage({ params, searchParams }: Props) {
       <Suspense
         fallback={
           <Section title={t.heatmap}>
-            <Skeleton rows={14} />
+            {/* As big as the finished heatmap box, so the page does not jump. */}
+            <div className="box heat-box skeleton" aria-busy="true" aria-hidden="true">
+              <div className="heat-head">
+                <span className="skel-line" />
+              </div>
+              <div className="heat-skel" />
+            </div>
           </Section>
         }
       >

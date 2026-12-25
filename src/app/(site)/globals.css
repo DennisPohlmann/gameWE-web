@@ -1530,6 +1530,10 @@ td.ribbon-wall a { display: inline-flex; flex-direction: column; align-items: ce
 .heat-head .lead { margin: 0; }
 .heatmap { max-width: 640px; margin: 0 auto; }
 .heatmap svg { display: block; width: 100%; height: auto; max-height: 640px; background: var(--chart-heat-bg); border: 1px solid var(--border); }
+/* Its placeholder while the map page streams it in: legend row plus a square map. */
+.heat-skel { max-width: 640px; aspect-ratio: 1; margin: 24px auto 0; background: color-mix(in srgb, var(--text) 8%, transparent); border: 1px solid var(--border); }
+/* Phones: the hint wraps to three lines and the choice drops below it. */
+@media (max-width: 700px) { .heat-skel { margin-top: 66px; } }
 /* Dots (map tracking): a dark edge under each colour, so they stay readable
    on bright map pictures; headshots get a white centre. */
 .heat-dots .edge { stroke: rgba(0, 0, 0, 0.75); stroke-width: 7.5px; }
