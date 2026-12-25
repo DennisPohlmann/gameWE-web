@@ -31,9 +31,9 @@ export function Spark({
   lowerIsBetter?: boolean;
 }) {
   const W = 240;
-  const H = 18;
+  const H = 14;
   const pill = 40;
-  const g = { x: 88, w: 64, y: 2, h: 14 };
+  const g = { x: 88, w: 64, y: 1, h: 12 };
   const ok = (v: number | null): v is number => v !== null && Number.isFinite(v);
   const min = values.length ? Math.min(...values) : null;
   const max = values.length ? Math.max(...values) : null;

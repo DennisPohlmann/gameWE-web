@@ -649,8 +649,9 @@ table.stats.summary td.radar-cell { width: auto; }
 }
 /* The player's summary: the radar as a block of its own (beside the list in a
    wide box, above it in a narrow one) and one list of labels and values, all
-   rows on the same grid and of the same height. The radar's labels reach into
-   the margin around it, so none is cut. */
+   rows on the same grid (the label column as wide as the longest label) and as
+   high as the profile's rows; the trend graphics (14px) fit into a text line.
+   The radar's labels reach into the margin around it, so none is cut. */
 table.stats.psum { table-layout: fixed; }
 .psum-side { width: 290px; }
 table.stats.psum td.psum-radar { padding: 10px 0; vertical-align: top; text-align: center; }
@@ -658,9 +659,10 @@ table.stats.psum td.psum-list { padding: 0; white-space: normal; vertical-align:
 .psum .radar-wrap { width: 200px; max-width: 200px; }
 .psum .radar-wrap .radar { max-width: none; overflow: visible; }
 .psum .radar-label { font-size: 11.5px; }
-.psum dl { margin: 0; }
-.psum-row { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0 8px; align-items: center; min-height: 28px; padding: 2px 6px; box-sizing: border-box; }
-.psum-row + .psum-row { border-top: 1px solid var(--border); }
+.psum dl { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); margin: 0; }
+.psum-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; gap: 0 8px; align-items: center; padding: 2px 4px; border-top: 1px solid var(--border); }
+.psum-row:first-child { border-top-color: transparent; }
+.psum .meter { vertical-align: top; }
 .psum-row dt { color: var(--th-text); font-weight: bold; }
 .psum-row dd { margin: 0; min-width: 0; }
 .psum .spark { width: 100%; min-width: 0; max-width: 240px; height: auto; }
@@ -669,7 +671,6 @@ table.stats.psum td.psum-list { padding: 0; white-space: normal; vertical-align:
   table.stats.psum, .psum > thead, .psum > tbody, .psum > * > tr, .psum > * > tr > * { display: block; width: auto; }
   table.stats.psum td.psum-radar { border-bottom: 0; }
   .psum .radar-wrap { width: min(62%, 260px); max-width: none; }
-  .psum-row { grid-template-columns: 7.5em minmax(0, 1fr); min-height: 40px; }
 }
 /* The history links under the summary and the note on the starred values
    (last 14 days) share one line; on a narrow screen the note wraps below. */
@@ -827,7 +828,7 @@ td.radar-cell { width: 1%; text-align: center; vertical-align: middle; }
 .radar-list dd { margin: 0; }
 /* Natural size everywhere: a percentage max-width lets an auto-layout table
    cell squeeze it to its min-content width. Phones scale it down below. */
-.spark { display: block; width: 240px; min-width: 240px; height: 18px; flex-shrink: 0; overflow: visible; }
+.spark { display: block; width: 240px; min-width: 240px; height: 14px; flex-shrink: 0; overflow: visible; }
 .spark .sp-pill text { fill: var(--chart-spark-text); font-size: 10px; font-weight: bold; font-variant-numeric: tabular-nums; }
 .spark .sp-total rect { fill: var(--chart-spark-total); }
 .spark .sp-current rect { fill: var(--chart-spark-current); }
