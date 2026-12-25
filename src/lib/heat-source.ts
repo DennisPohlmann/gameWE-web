@@ -9,3 +9,13 @@
 export function fragsWin(frags: number, locations: number, dots: number): boolean {
   return frags > 0 && frags * 2 >= Math.min(locations, dots);
 }
+
+// The source of one kind of dots: the frags first; the locations are only
+// asked where the frags could lose (fewer than half of `dots`), so most
+// maps skip their full scan of hlstats_Events_Locations.
+export async function pickSource<T extends { n: number }>(frags: () => Promise<T | null>, locations: () => Promise<T | null>, dots: number): Promise<T | null> {
+  const f = await frags();
+  if (f && fragsWin(f.n, dots, dots)) return f;
+  const l = await locations();
+  return f && fragsWin(f.n, l?.n ?? 0, dots) ? f : l;
+}

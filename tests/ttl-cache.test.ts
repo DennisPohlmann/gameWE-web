@@ -34,3 +34,13 @@ test("a failed load is not kept", async () => {
   await tick();
   assert.equal(await c("a", async () => 7), 7);
 });
+
+test("ttlOf gives a value its own fresh time", async () => {
+  const c = ttlCache<number>(60_000, 0, 200, (v) => (v ? 60_000 : 1));
+  let n = 0;
+  assert.equal(await c("a", async () => n++), 0); // empty: fresh for 1 ms
+  await tick();
+  assert.equal(await c("a", async () => n++), 1); // reloaded, now kept
+  await tick();
+  assert.equal(await c("a", async () => n++), 1);
+});

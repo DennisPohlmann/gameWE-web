@@ -1,7 +1,8 @@
 import "server-only";
 import { query, queryOne } from "./db";
-import { fragsWin } from "./heat-source";
+import { pickSource } from "./heat-source";
 import { onLevel, type MapLevel } from "./map-levels";
+import { ttlCache } from "./ttl-cache";
 
 // Kill and death positions of a map, drawn as dots like gameME's map
 // tracking: from the positions the collector stores with each frag
@@ -10,7 +11,8 @@ import { onLevel, type MapLevel } from "./map-levels";
 // where those are too few (heat-source.ts), from hlstats_Events_Locations (loc_1/loc_2;
 // type 1 = where a killer stood, type 2 = where a player died; no headshot
 // flag), which the collector fills as well. At most DOTS of the newest per
-// kind. Kept for ten minutes per map, a missing one for one minute.
+// kind. Fresh for ten minutes per map, a missing one for one minute; then
+// the old one is shown while one reload runs (up to a day, ttl-cache.ts).
 
 export type HeatWho = "victim" | "killer";
 
@@ -51,21 +53,10 @@ const LOCATIONS: Record<HeatWho, Source> = {
 
 type Dots = { n: number; dots: [number, number, number][]; z: (number | null)[] };
 
-const cache = new Map<number, { at: number; value: Promise<Heatmap | null> }>();
+const heatCache = ttlCache<Heatmap | null>(600_000, 86_400_000, 500, (h) => (h ? 600_000 : 60_000));
 
 export function getHeatmap(mapId: number): Promise<Heatmap | null> {
-  const hit = cache.get(mapId);
-  if (hit && Date.now() - hit.at < 600_000) return hit.value;
-  if (cache.size > 500) cache.clear();
-  const at = Date.now();
-  const value = load(mapId);
-  cache.set(mapId, { at, value });
-  // No positions (or an error) are asked again after a minute, so new
-  // positions show up soon.
-  value.then((h) => {
-    if (!h) cache.set(mapId, { at: at - 540_000, value });
-  });
-  return value;
+  return heatCache(String(mapId), () => load(mapId));
 }
 
 async function load(mapId: number): Promise<Heatmap | null> {
@@ -111,21 +102,20 @@ export function heatLevel(heat: Heatmap, split: number, level: MapLevel): Heatma
 
 // The frags win (they have the headshot flag), see heat-source.ts: older
 // kills (CS:S before collector 1.7.3) only have locations, newer ones both.
-async function best(mapId: number, who: HeatWho): Promise<Dots | null> {
-  const [f, l] = await Promise.all([dots(mapId, FRAGS[who]).catch(() => null), dots(mapId, LOCATIONS[who]).catch(() => null)]);
-  return f && fragsWin(f.n, l?.n ?? 0, DOTS) ? f : l;
+function best(mapId: number, who: HeatWho): Promise<Dots | null> {
+  return pickSource(() => dots(mapId, FRAGS[who]).catch(() => null), () => dots(mapId, LOCATIONS[who]).catch(() => null), DOTS);
 }
 
 async function dots(mapId: number, src: Source): Promise<Dots | null> {
   const { table, x, y, z, hs, order, where } = src;
   const cond = `map = ? AND ${where} AND ${x} IS NOT NULL AND ${y} IS NOT NULL`;
-  const c = await queryOne<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table} WHERE ${cond}`, [mapId]);
-  const n = Number(c?.n ?? 0);
-  if (n < 1) return null;
   const rows = await query<{ x: number; y: number; z: number | null; hs: number }>(
     `SELECT ${x} AS x, ${y} AS y, ${z} AS z, ${hs} AS hs FROM ${table} WHERE ${cond} ORDER BY ${order} DESC LIMIT ?`,
     [mapId, DOTS],
   );
+  if (!rows.length) return null;
+  // Fewer rows than the limit are all of them: the full count only for big maps.
+  const n = rows.length < DOTS ? rows.length : Number((await queryOne<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table} WHERE ${cond}`, [mapId]))?.n ?? 0);
   return {
     n,
     dots: rows.map((r) => [Math.round(Number(r.x)), Math.round(Number(r.y)), Number(r.hs) ? 1 : 0]),
