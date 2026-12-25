@@ -99,69 +99,72 @@ export function Radar({ axes, labels, notes = [] }: { axes: RadarAxis[]; labels:
       // A finger leaves right after the tap: there the box stays until focus moves away.
       onPointerLeave={(e: PointerEvent) => e.pointerType !== "touch" && setActive(null)}
     >
-      <svg className="radar" viewBox="0 0 220 220" role="group" aria-label={`${labels.player} / ${labels.avg}`}>
-        {[0.25, 0.5, 0.75, 1].map((g) => (
-          <polygon key={g} className="radar-grid" points={poly(axes.map(() => g))} />
-        ))}
-        {axes.map((_, i) => {
-          const [x, y] = pt(i, 1);
-          return <line key={i} className={i === active ? "radar-grid on" : "radar-grid"} x1={C} y1={C} x2={x} y2={y} />;
-        })}
-        <polygon className="radar-total" points={poly(axes.map((a) => a.avg))} />
-        {hasPlayer ? <polygon className="radar-current" points={poly(axes.map((a) => a.player ?? 0))} /> : null}
-        {hasPlayer ? <polygon className="radar-total-line" points={poly(axes.map((a) => a.avg))} /> : null}
-        {axes.map((a, i) => {
-          const [x, y] = pt(i, 1.28);
-          const [px, py] = pt(i, a.avg);
-          const cur = a.player === null || a.noData ? null : pt(i, a.player);
-          const on = i === active;
-          return (
-            <g
-              key={a.label}
-              className={`radar-axis${on ? " on" : ""}${a.noData ? " nodata" : ""}`}
-              tabIndex={0}
-              role="img"
-              aria-label={describe(a)}
-              onPointerEnter={() => setActive(i)}
-              onPointerDown={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onBlur={() => setActive((v) => (v === i ? null : v))}
-              onKeyDown={(e) => onKey(e, i)}
-            >
-              <polygon className="radar-hit" points={wedge(i)} />
-              {/* The average's point is a hollow ring drawn over the player's
-                  filled dot: on an equal value it rings it. */}
-              {cur ? <circle className="radar-dot current" cx={cur[0]} cy={cur[1]} r={on ? 3.5 : 2.5} /> : null}
-              {a.avg > 0 ? <circle className="radar-dot total" cx={px} cy={py} r={on ? 5.5 : cur ? 4 : 2.5} /> : null}
-              <text className="radar-label" x={x} y={y + 3} textAnchor={x < C - 5 ? "end" : x > C + 5 ? "start" : "middle"}>
-                {a.label}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      {tip ? (
-        <div
-          ref={tipRef}
-          className={`chart-tip radar-tip ${place}`}
-          style={{ left: `${(tx / 220) * 100}%`, top: `${(ty / 220) * 100}%` }}
-          role="status"
-        >
-          <b>{tip.label}</b>
-          <span className="tip-row">
-            <i className="swatch rc" />
-            <span className="tip-name">{labels.player}</span>
-            <b>{tip.playerText}</b>
-          </span>
-          {tip.relation ? <span className="tip-line tip-scale">{tip.relation}</span> : null}
-          <span className="tip-row">
-            <i className="swatch rt" />
-            <span className="tip-name">{labels.avg}</span>
-            <b>{tip.avgText}</b>
-          </span>
-          <span className="tip-line tip-scale">{tip.scale}</span>
-        </div>
-      ) : null}
+      {/* The tip is placed in % of the drawing, so the drawing has a box of its own. */}
+      <div className="radar-plot">
+        <svg className="radar" viewBox="0 0 220 220" role="group" aria-label={`${labels.player} / ${labels.avg}`}>
+          {[0.25, 0.5, 0.75, 1].map((g) => (
+            <polygon key={g} className="radar-grid" points={poly(axes.map(() => g))} />
+          ))}
+          {axes.map((_, i) => {
+            const [x, y] = pt(i, 1);
+            return <line key={i} className={i === active ? "radar-grid on" : "radar-grid"} x1={C} y1={C} x2={x} y2={y} />;
+          })}
+          <polygon className="radar-total" points={poly(axes.map((a) => a.avg))} />
+          {hasPlayer ? <polygon className="radar-current" points={poly(axes.map((a) => a.player ?? 0))} /> : null}
+          {hasPlayer ? <polygon className="radar-total-line" points={poly(axes.map((a) => a.avg))} /> : null}
+          {axes.map((a, i) => {
+            const [x, y] = pt(i, 1.28);
+            const [px, py] = pt(i, a.avg);
+            const cur = a.player === null || a.noData ? null : pt(i, a.player);
+            const on = i === active;
+            return (
+              <g
+                key={a.label}
+                className={`radar-axis${on ? " on" : ""}${a.noData ? " nodata" : ""}`}
+                tabIndex={0}
+                role="img"
+                aria-label={describe(a)}
+                onPointerEnter={() => setActive(i)}
+                onPointerDown={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onBlur={() => setActive((v) => (v === i ? null : v))}
+                onKeyDown={(e) => onKey(e, i)}
+              >
+                <polygon className="radar-hit" points={wedge(i)} />
+                {/* The average's point is a hollow ring drawn over the player's
+                    filled dot: on an equal value it rings it. */}
+                {cur ? <circle className="radar-dot current" cx={cur[0]} cy={cur[1]} r={on ? 3.5 : 2.5} /> : null}
+                {a.avg > 0 ? <circle className="radar-dot total" cx={px} cy={py} r={on ? 5.5 : cur ? 4 : 2.5} /> : null}
+                <text className="radar-label" x={x} y={y + 3} textAnchor={x < C - 5 ? "end" : x > C + 5 ? "start" : "middle"}>
+                  {a.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        {tip ? (
+          <div
+            ref={tipRef}
+            className={`chart-tip radar-tip ${place}`}
+            style={{ left: `${(tx / 220) * 100}%`, top: `${(ty / 220) * 100}%` }}
+            role="status"
+          >
+            <b>{tip.label}</b>
+            <span className="tip-row">
+              <i className="swatch rc" />
+              <span className="tip-name">{labels.player}</span>
+              <b>{tip.playerText}</b>
+            </span>
+            {tip.relation ? <span className="tip-line tip-scale">{tip.relation}</span> : null}
+            <span className="tip-row">
+              <i className="swatch rt" />
+              <span className="tip-name">{labels.avg}</span>
+              <b>{tip.avgText}</b>
+            </span>
+            <span className="tip-line tip-scale">{tip.scale}</span>
+          </div>
+        ) : null}
+      </div>
       <div className="radar-legend legend">
         <span>
           <i className="swatch line rt" /> {labels.avg}

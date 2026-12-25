@@ -654,10 +654,14 @@ table.stats.summary td.radar-cell { width: auto; }
    The radar's labels reach into the margin around it, so none is cut. */
 table.stats.psum { table-layout: fixed; }
 .psum-side { width: 290px; }
-table.stats.psum td.psum-radar { padding: 10px 0; vertical-align: top; text-align: center; }
+/* In a wide box the list alone sets the height: the radar is laid over its
+   cell and the drawing takes what the legend leaves (at most 200px), so the
+   box ends under the last row. */
+table.stats.psum td.psum-radar { position: relative; padding: 0; vertical-align: top; text-align: center; }
 table.stats.psum td.psum-list { padding: 0; white-space: normal; vertical-align: top; }
-.psum .radar-wrap { width: 200px; max-width: 200px; }
-.psum .radar-wrap .radar { max-width: none; overflow: visible; }
+.psum .radar-wrap { position: absolute; inset: 4px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: auto; max-width: none; margin: 0; }
+.psum .radar-plot { flex: 1 1 0; min-height: 0; max-height: 200px; aspect-ratio: 1; }
+.psum .radar-wrap .radar { width: 100%; height: 100%; max-width: none; overflow: visible; }
 .psum .radar-label { font-size: 11.5px; }
 .psum dl { display: grid; grid-template-columns: fit-content(45%) minmax(0, 1fr); margin: 0; }
 .psum-row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; border-top: 1px solid var(--border); }
@@ -671,8 +675,10 @@ table.stats.psum td.psum-list { padding: 0; white-space: normal; vertical-align:
 @container (max-width: 640px) {
   .psum > colgroup { display: none; }
   table.stats.psum, .psum > thead, .psum > tbody, .psum > * > tr, .psum > * > tr > * { display: block; width: auto; }
-  table.stats.psum td.psum-radar { border-bottom: 0; }
-  .psum .radar-wrap { width: min(62%, 260px); max-width: none; }
+  table.stats.psum td.psum-radar { padding: 10px 0; border-bottom: 0; }
+  .psum .radar-wrap { position: static; display: block; width: min(62%, 260px); margin: 0 auto; }
+  .psum .radar-plot { max-height: none; aspect-ratio: auto; }
+  .psum .radar-wrap .radar { height: auto; }
 }
 /* The history links under the summary and the note on the starred values
    (last 14 days) share one line; on a narrow screen the note wraps below. */
@@ -799,6 +805,7 @@ td.radar-cell { width: 1%; text-align: center; vertical-align: middle; }
 .radar-label { fill: var(--chart-radar-label); font-size: 10px; }
 .radar-wrap { position: relative; max-width: 170px; margin: 0 auto; white-space: normal; }
 .radar-wrap .radar { max-width: none; }
+.radar-plot { position: relative; }
 .radar-grid.on { stroke: var(--chart-radar-label); stroke-dasharray: 2 2; }
 .radar-axis { cursor: pointer; outline: none; }
 .radar-hit { fill: transparent; stroke: none; pointer-events: all; }
